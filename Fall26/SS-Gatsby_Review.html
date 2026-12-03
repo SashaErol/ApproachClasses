@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gatsby Review: Roaring Twenties Vocabulary</title>
+<style>
+:root{--navy:#0e2a47;--red:#9d251a;--gold:#9a7c46;--blue:#418abd;--cream:#f9f6f0;--light:#f4f5f7;--ink:#0b1827;--card:#fff;--line:#dfe3e8;--ok:#1d7a46;--okbg:#e4f4ea;--no:#9d251a;--nobg:#fbe9e6;--ylw:#fbf3dd}
+@media (prefers-color-scheme:dark){:root{--cream:#1b2735;--light:#0b1827;--ink:#eef1f5;--card:#142235;--line:#2a3b50;--gold:#d2b277;--blue:#7fb8e2;--ok:#6fd49a;--okbg:#14382a;--no:#ff9a8c;--nobg:#3d1b18;--ylw:#2b2a1c}}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font:17px/1.5 "Segoe UI",Helvetica,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 20px;border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+header b{letter-spacing:.08em;font-size:15px}header span{font-size:13px;opacity:.85}
+.deco{height:10px;background:repeating-linear-gradient(135deg,var(--gold) 0 8px,transparent 8px 16px);opacity:.55}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{margin:6px 0 2px;color:var(--navy);font-size:28px}@media (prefers-color-scheme:dark){h1{color:#fff}}
+.lead{margin:0 0 12px;color:var(--gold);font-style:italic}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tab{flex:1;border:2px solid var(--navy);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.tab small{display:block;font-weight:400;color:var(--gold);font-size:12px}.tab.on{background:var(--navy);color:#fff}.tab.on small{color:#e8d3a6}
+.bank{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.bank p{margin:0 0 6px;font-size:14px;color:var(--gold)}
+.chip{display:inline-block;margin:3px 3px;padding:3px 11px;border:1.5px solid var(--blue);border-radius:999px;color:var(--blue);background:transparent;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.chip:hover,.chip.act{background:rgba(65,138,189,.18)}
+.view{display:none}.view.on{display:block}
+.act{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px;border-top:5px solid var(--gold)}
+.act h2{margin:0;font-size:21px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+@media (prefers-color-scheme:dark){.act h2{color:#fff}}
+.act h2 .sc{font-size:14px;background:var(--navy);color:#fff;border-radius:999px;padding:2px 12px;font-weight:600}
+.act .n{font-size:12px;letter-spacing:.1em;color:var(--red);font-weight:700}
+.act .ins{margin:2px 0 10px;color:var(--gold);font-style:italic;font-size:15px}
+.fact{background:var(--ylw);border-left:5px solid var(--gold);border-radius:8px;padding:8px 12px;margin:0 0 16px;font-size:15px}
+.item{padding:9px 12px;margin:8px 0;border-radius:10px;background:var(--cream);border:2px solid transparent}
+.item.ok{border-color:var(--ok);background:var(--okbg)}.item.no{border-color:var(--no);background:var(--nobg)}
+.item p{margin:0 0 6px}select,input.t{font:inherit;font-size:16px;padding:4px 8px;border:2px solid var(--gold);border-radius:8px;background:var(--card);color:var(--ink)}
+input.t{width:130px;text-align:center}input.t.ok{border-color:var(--ok);background:var(--okbg)}input.t.no{border-color:var(--no);background:var(--nobg)}
+.fb{font-size:14.5px;margin-top:5px;display:none}.fb.show{display:block}
+.btn{border:0;border-radius:999px;padding:7px 15px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--navy);color:#fff;margin:4px 4px 0 0}
+.btn.alt{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+@media (prefers-color-scheme:dark){.btn{background:var(--blue);color:#0b1827}.btn.alt{color:#fff;border-color:#fff;background:transparent}}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.bk{border:3px dashed var(--navy);border-radius:12px;padding:10px;min-height:120px;cursor:pointer;background:var(--card)}
+.bk h3{margin:0 0 6px;font-size:17px;color:var(--navy)}@media (prefers-color-scheme:dark){.bk h3{color:#fff}}
+.bk.hot{background:var(--ylw)}.bk small{display:block;color:var(--gold);margin-bottom:6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.card{flex:1 1 260px;background:var(--cream);border:2px solid var(--gold);border-radius:10px;padding:8px 11px;font-size:15.5px;cursor:pointer;user-select:none}
+.card.sel{background:var(--ylw);border-color:var(--red);box-shadow:0 0 0 3px rgba(157,37,26,.25)}
+.card.placed{cursor:default;margin:6px 0;background:var(--okbg);border-color:var(--ok);flex:none;width:100%}
+.card.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.stand{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc2{background:var(--cream);border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.sc2 .q{font-weight:600;margin:0 0 8px}.sc2 .talk{display:none;margin-top:8px;font-size:15px;border-top:1px dashed var(--gold);padding-top:8px}.sc2 .talk.show{display:block}
+.sc2 b.w{color:var(--red)}
+.letter{background:#fffdf5;color:#222;border:1px solid #d9cfae;border-radius:6px;padding:14px 18px;margin:10px 0;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.9;box-shadow:2px 3px 0 rgba(154,124,70,.25)}
+@media (prefers-color-scheme:dark){.letter{background:#2a2a22;color:#eee;border-color:#5a5338}}
+.letter .from{font-size:13px;color:#7a6a3a;font-family:"Segoe UI",sans-serif;letter-spacing:.06em}
+.reply{display:none;font-family:"Segoe UI",sans-serif;font-size:15px;line-height:1.4;background:var(--ylw);border-left:4px solid var(--gold);padding:6px 10px;margin-top:6px;border-radius:6px;color:var(--ink)}.reply.show{display:block}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opt{flex:1 1 120px;border:2px solid var(--navy);background:transparent;color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-weight:600;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--card)}.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no)}
+u{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.speed{text-align:center}.speed .st{font-size:21px;min-height:64px;display:flex;align-items:center;justify-content:center;padding:8px 10px}
+.tbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}.tbar i{display:block;height:100%;width:100%;background:var(--gold);transition:width .1s linear}
+.row2{display:flex;gap:10px;justify-content:center;margin:8px 0}.row2 .btn{min-width:120px;font-size:18px}
+.streak{font-weight:700;color:var(--red)}
+.final{display:none;text-align:center;padding:16px;margin-top:8px;background:var(--navy);color:#fff;border-radius:12px;font-size:19px}.final.show{display:block}
+#pop{position:fixed;z-index:20;max-width:320px;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;font-size:15px;line-height:1.4;border:1px solid var(--gold)}
+#pop h4{margin:0 0 4px;font-size:18px;color:#f0dcae;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#pop .tr{color:#cfe3f3;font-size:14px;margin:4px 0}#pop .ex{font-style:italic;color:#e6e9ee;margin-top:4px}
+#pop button{border:0;border-radius:999px;background:var(--gold);color:#fff;padding:3px 10px;font-size:15px;cursor:pointer}#pop .x{background:transparent;font-size:20px;padding:0 4px}
+footer{text-align:center;font-size:12px;color:var(--gold);padding:14px}
+@media (max-width:760px){.buckets,.stand{grid-template-columns:1fr}h1{font-size:23px}}
+</style></head><body>
+<header><b>APPROACH · INTERNATIONAL STUDENT CENTER</b><span>Reading &amp; Critical Thinking · Week 9 · The Great Gatsby</span></header><div class="deco"></div>
+<main>
+<h1>Roaring Twenties: Vocabulary Review</h1>
+<p class="lead">Fifteen words from our Gatsby reading, back in the real world of 1920s and 1930s America.</p>
+<div class="bank"><p>Word bank. Tap a word for its meaning, Portuguese and Spanish, and to hear it.</p><div id="bank"></div></div>
+<div class="tabs"><button class="tab on" data-v="0">Page 1 · Money, Machines &amp; Rules<small>3 activities</small></button><button class="tab" data-v="1">Page 2 · Hearts, Lies &amp; Good Times<small>3 activities</small></button></div>
+
+<section class="view on" id="v0">
+ <div class="fact"><b>Did you know?</b> From 1920 to 1933, the U.S. banned alcohol. This period is called <b>Prohibition</b>. It created a huge secret market, and a new kind of criminal millionaire.</div>
+ <div class="act"><div class="n">ACTIVITY 1</div><h2>Headlines from the 1920s <span class="sc" id="sc-a">0 / 6</span></h2><p class="ins">Choose the word or phrase that completes each history snippet.</p><div id="A"></div></div>
+ <div class="act"><div class="n">ACTIVITY 2</div><h2>Old Money or New Money? <span class="sc" id="sc-b">0 / 8</span></h2><p class="ins">Tap a card, then tap the bucket where it belongs. Cards you place correctly stay in the bucket.</p><div class="pool" id="pool"></div>
+  <div class="buckets"><div class="bk" data-b="old"><h3>Old money</h3><small>rich for generations (inherited)</small><div id="bk-old"></div></div><div class="bk" data-b="new"><h3>New money</h3><small>rich recently (earned or made)</small><div id="bk-new"></div></div></div><div class="fb" id="fb-b"></div></div>
+ <div class="fact"><b>Did you know?</b> In the 1920s the U.S. made more cars, radios and machines than ever. Factories gave millions of jobs, and some factory owners became rich in only a few years. Many “old money” families looked down on them.</div>
+ <div class="act"><div class="n">ACTIVITY 3</div><h2>Take a Stand</h2><p class="ins">Choose Agree or Disagree. Then talk to a partner using the red words. Find someone who chose differently!</p><div class="stand" id="C"></div></div>
+</section>
+
+<section class="view" id="v1">
+ <div class="fact"><b>Did you know?</b> In 1920, American women won the right to vote. Young women called <b>flappers</b> cut their hair short, danced the Charleston, and went out at night. Then the stock market crashed in October 1929, and the Great Depression began.</div>
+ <div class="act"><div class="n">ACTIVITY 4</div><h2>Dear Dorothy <span class="sc" id="sc-d">0 / 6</span></h2><p class="ins">Newspaper advice column, 1927. Type the missing word. The first letter helps you. Use Hint for the next letter.</p><div id="D"></div><button class="btn" id="dcheck">Check answers</button><button class="btn alt" id="dshow">Show answers</button></div>
+ <div class="act"><div class="n">ACTIVITY 5</div><h2>Say It Better <span class="sc" id="sc-e">0 / 5</span></h2><p class="ins">Replace the underlined words with one vocabulary word.</p><div id="E"></div></div>
+ <div class="act speed"><div class="n">ACTIVITY 6</div><h2 style="justify-content:center">Charleston Challenge <span class="sc" id="sc-f">0 / 8</span></h2><p class="ins">Speed round! Decide True or False before the music stops (12 seconds each).</p>
+  <div id="fgame" style="display:none"><div class="tbar"><i id="fbar"></i></div><div class="st" id="fst"></div><div class="row2"><button class="btn" data-f="1">✔ True</button><button class="btn" data-f="0">✘ False</button></div><div>Question <span id="fq">1</span> of 8 · Streak <span class="streak" id="fs">0</span></div><div class="fb" id="ffb"></div></div>
+  <button class="btn" id="fstart">Start</button><div class="final" id="ffin"></div></div>
+</section>
+</main><div id="pop"></div>
+<footer>Approach International Student Center · Week 9 review · no printing needed</footer>
+<script>
+const $=id=>document.getElementById(id);
+const G={
+disgusted:["feeling very unhappy and angry about something ugly or bad","indignado, com nojo","asqueado, indignado","I was disgusted when I found out he lied."],
+exempt:["free from something that other people must accept","isento","exento","Students with 90% are exempt from the final test."],
+decadent:["enjoying luxury and pleasure too much; with weak morals","decadente","decadente","The decadent party lasted three days."],
+speakeasy:["an illegal bar in the 1920s, when alcohol was banned","bar clandestino","bar clandestino","They danced in a speakeasy behind a laundry."],
+bootlegger:["a person who makes or sells alcohol illegally","contrabandista de bebidas","contrabandista de licor","The bootlegger hid bottles in his truck."],
+"old money":["families that have been rich for generations","dinheiro tradicional","dinero antiguo","Old money families rarely talk about money."],
+"new money":["people who became rich recently","novo-rico","nuevo rico","He has new money: he built his business himself."],
+heir:["the person who will receive money or property from a family member","herdeiro","heredero","She is the heir to the family farm."],
+contempt:["a strong feeling that a person is worth nothing","desprezo","desprecio","He looked at the waiter with contempt."],
+allegiance:["loyalty to a person, a group or a side","lealdade","lealtad","Soldiers promise allegiance to their country."],
+solace:["comfort when you feel sad or alone","consolo","consuelo","Music was her solace after the divorce."],
+grotesque:["strange and ugly in a shocking way","grotesco","grotesco","The factory smoke made the town look grotesque."],
+reckless:["not careful about danger","imprudente","imprudente, temerario","Reckless drivers cause accidents."],
+radiant:["shining with happiness","radiante","radiante","The bride looked radiant."],
+inherit:["to receive money or property when someone dies","herdar","heredar","I will inherit my grandmother’s house."],
+mirage:["something that looks real but is only an illusion","miragem","espejismo","His rich new life was a mirage."]};
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const pop=$('pop');
+$('bank').innerHTML=Object.keys(G).map(k=>`<button class="chip" data-k="${k}">${k}</button>`).join('');
+function openPop(k,el){const g=G[k];document.querySelectorAll('.chip.act').forEach(e=>e.classList.remove('act'));el.classList.add('act');
+ pop.innerHTML=`<h4><span>${k}</span><span><button data-sp="${k}">🔊 Listen</button> <button class="x" data-x>×</button></span></h4><div>${g[0]}</div><div class="tr">🇧🇷 ${g[1]}<br>🇪🇸 ${g[2]}</div><div class="ex">“${g[3]}”</div>`;
+ pop.style.display='block';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;let x=Math.max(8,Math.min(innerWidth-w-8,r.left)),y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);pop.style.left=x+'px';pop.style.top=y+'px';speak(k)}
+function closePop(){pop.style.display='none';document.querySelectorAll('.chip.act').forEach(e=>e.classList.remove('act'))}
+/* ---- A ---- */
+const A=[["In 1920, the U.S. banned alcohol. A ____ made or sold it illegally, and many of them became very rich.",["heir","bootlegger","mirage"],1,"A bootlegger makes or sells alcohol illegally."],
+["Behind a normal shop door, a ____ was a secret bar where people drank, danced and listened to jazz all night.",["speakeasy","allegiance","solace"],0,"A speakeasy was an illegal bar during Prohibition."],
+["Henry Ford’s father was a farmer, but Ford built car factories and became a millionaire in a few years. Families like his belonged to ____.",["new money","old money","a mirage"],0,"New money = people who became rich recently."],
+["Cars became cheap in the 1920s, and some drivers were ____: they drove fast on bad roads and never thought about danger.",["radiant","exempt","reckless"],2,"Reckless = not careful about danger."],
+["In New York, rich hosts threw ____ parties with live jazz, fountains of champagne and fireworks.",["decadent","grotesque","exempt"],0,"Decadent = too much luxury and pleasure."],
+["Cities grew fast around coal factories. In some neighborhoods, grey smoke and ash made the streets look ____ and sad.",["radiant","grotesque","heir"],1,"Grotesque = strange and ugly in a shocking way."]];
+let sa=0;$('A').innerHTML=A.map((a,i)=>`<div class="item" id="ai${i}"><p><b>${i+1}.</b> ${a[0].replace('____','<b>______</b>')}</p><select data-a="${i}"><option value="">Choose…</option>${a[1].map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select><div class="fb" id="afb${i}"></div></div>`).join('');
+const ew={};
+/* ---- B ---- */
+const B=[["Her great-grandfather left her a huge house, so she never had to work.","old","She will inherit: she receives property when someone dies."],
+["He started with one small shop and worked sixteen hours a day. Now he owns a factory.","new","Built by his own hard work: new money."],
+["The family has been rich for five generations and has its own private club.","old","Rich for generations = old money."],
+["He made his first million in the stock market boom of the late 1920s.","new","Recent, fast wealth = new money."],
+["As the only heir, he will inherit the land and the family business.","old","An heir receives family wealth."],
+["She grew up on a poor farm, then built a cosmetics company and bought a mansion.","new","From poor to rich by working: new money."],
+["Everyone knows the family name, but no one remembers how the money began.","old","The money is very old: old money."],
+["He bought a giant mansion and held wild parties, but high society still did not invite him.","new","New money is often rich but not accepted by old money."]];
+let sb=0,selc=null;const bfirst={};
+$('pool').innerHTML=B.map((b,i)=>`<div class="card" data-c="${i}">${b[0]}</div>`).join('');
+/* ---- C ---- */
+const C=[["People who inherit a fortune are not really successful. Success means you earn it yourself.","<b class='w'>inherit</b> · <b class='w'>heir</b> · <b class='w'>new money</b>","“I agree/disagree because an <b class='w'>heir</b> …”<br>“Someone with <b class='w'>new money</b> …”","Is hard work enough today, or do you also need luck and family help?"],
+["In a marriage, cheating is the worst betrayal. There is no way back.","<b class='w'>disgusted</b> · <b class='w'>contempt</b> · <b class='w'>solace</b>","“I would feel <b class='w'>disgusted</b> because …”<br>“After a betrayal, people look for <b class='w'>solace</b> in …”","Can trust come back? What would you need to hear?"],
+["Huge, decadent parties are a healthy way to forget hard times.","<b class='w'>decadent</b> · <b class='w'>reckless</b> · <b class='w'>solace</b>","“A <b class='w'>decadent</b> party can be …”<br>“Fun becomes <b class='w'>reckless</b> when …”","What do people do today to forget a crisis like the 1929 crash?"],
+["Real love can cross social classes. Money should not decide who we marry.","<b class='w'>old money</b> · <b class='w'>radiant</b> · <b class='w'>allegiance</b>","“A <b class='w'>radiant</b> couple …”<br>“Families with <b class='w'>old money</b> often …”","Would your family accept your partner from any background?"]];
+$('C').innerHTML=C.map((c,i)=>`<div class="sc2"><p class="q">${i+1}. ${c[0]}</p><button class="btn alt" data-s="${i}">👍 Agree</button><button class="btn alt" data-s="${i}">👎 Disagree</button><div class="talk" id="talk${i}"><div><b>Use:</b> ${c[1]}</div><div style="margin:4px 0">${c[2]}</div><div style="color:var(--gold)">➜ ${c[3]}</div></div></div>`).join('');
+/* ---- D ---- */
+const D=[["Mrs. M., Chicago","Dear Dorothy, last night I found a love letter in my husband’s coat. I feel {0} when I look at him. I have nobody to talk to, and writing to you is my only {1}.",["disgusted","solace"],"Dorothy says: Talk to a friend you trust, then decide slowly. A letter is not the end of the story."],
+["Miss R., Boston","Dear Dorothy, a rich young man from an old family wants to marry me. My face becomes {0} when he walks in. But his mother looks at poor girls like me with {1}.",["radiant","contempt"],"Dorothy says: Marry the man, not the mother. And hold your head high!"],
+["Mr. T., Detroit","Dear Dorothy, my brother and my best friend are fighting. Both ask for my {0}. My brother believes he will become a millionaire next year, but I think it is a {1}.",["allegiance","mirage"],"Dorothy says: Be loyal to the truth. And tell your brother that dreams need hard work."]];
+let dn=0;$('D').innerHTML=D.map((l,i)=>`<div class="letter"><div class="from">LETTER ${i+1} · ${l[0].toUpperCase()}</div>${l[1].replace(/\{(\d)\}/g,(m,k)=>`<input class="t" data-d="${i}-${k}" placeholder="${l[2][k][0]}______" maxlength="14" autocomplete="off"> <button class="btn alt" style="padding:1px 9px;font-size:13px" data-h="${i}-${k}">Hint</button>`)}<div class="reply" id="rep${i}">${l[3]}</div></div>`).join('');
+/* ---- E ---- */
+const E=[["The best students were <u>free</u> from the final exam.",["exempt","reckless","decadent"],0,"free from something others must accept."],
+["When her uncle died, she <u>received</u> his farm and his old car.",["inherited","exempted","heired"],0,"received property when someone died."],
+["As the only son, he is the <u>person who will receive</u> the family business.",["heir","bootlegger","mirage"],0,"the person who will receive family property."],
+["Everyone watched the <u>strange and ugly</u> statue in the park.",["radiant","grotesque","decadent"],1,"strange and ugly in a shocking way."],
+["Every Saturday they went to a <u>secret illegal bar</u> to listen to jazz.",["speakeasy","bootlegger","solace"],0,"an illegal bar in the 1920s."]];
+$('E').innerHTML=E.map((e,i)=>`<div class="item" id="ei${i}"><p><b>${i+1}.</b> ${e[0]}</p><div class="opts">${e[1].map((o,j)=>`<button class="opt" data-e="${i}" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" id="efb${i}"></div></div>`).join('');
+/* ---- F ---- */
+const F=[["A speakeasy was a legal restaurant for children.",false],["A reckless driver always thinks carefully about danger.",false],["An heir may inherit money from the family.",true],["People with new money became rich recently.",true],["If you feel contempt for someone, you admire them.",false],["Solace is comfort when you are sad.",true],["A bootlegger sold alcohol legally in normal shops.",false],["A radiant bride looks very happy.",true]];
+let fi=0,fsc=0,fst=0,ft=null,fl=0,fdone=true;
+function fnext(){if(fi>=8){fend();return}fdone=false;$('fq').textContent=fi+1;$('fst').textContent=F[fi][0];$('ffb').className='fb';fl=12;$('fbar').style.width='100%';clearInterval(ft);const t0=Date.now();ft=setInterval(()=>{const r=Math.max(0,12-(Date.now()-t0)/1000);$('fbar').style.width=(r/12*100)+'%';if(r<=0){clearInterval(ft);fans(null)}},100)}
+function fans(v){if(fdone)return;fdone=true;clearInterval(ft);const ok=v===F[fi][1];if(ok){fsc++;fst++}else fst=0;$('fs').textContent=fst;$('sc-f').textContent=fsc+' / 8';
+ const b=$('ffb');b.className='fb show';b.innerHTML=(v===null?'⏰ Time is up! ':ok?'✔ Correct! ':'✘ Not quite. ')+'The answer is <b>'+(F[fi][1]?'True':'False')+'</b>.';fi++;setTimeout(fnext,1300)}
+function fend(){$('fgame').style.display='none';$('fstart').style.display='';$('fstart').textContent='Play again';const f=$('ffin');f.textContent=fsc+' out of 8 — '+(fsc>=7?'You are a Roaring Twenties star! 🎷':fsc>=5?'Nice work! Try for a higher score.':'Keep practicing — try again!');f.className='final show'}
+/* ---- events ---- */
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.v){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b===t));document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('on',i==t.dataset.v));closePop();return}
+ if(t.classList.contains('chip')){openPop(t.dataset.k,t);return}
+ if(t.dataset.sp){speak(t.dataset.sp);return}
+ if(t.dataset.x!==undefined){closePop();return}
+ if(!pop.contains(t))closePop();
+ const card=t.closest('.card');
+ if(card&&card.dataset.c!==undefined&&!card.classList.contains('placed')){document.querySelectorAll('.card.sel').forEach(c=>c.classList.remove('sel'));card.classList.add('sel');selc=+card.dataset.c;return}
+ const bk=t.closest('.bk');
+ if(bk&&selc!==null){const i=selc,b=B[i],cd=document.querySelector(`.card[data-c="${i}"]`);
+  if(bk.dataset.b===b[1]){if(!(i in bfirst)){bfirst[i]=1;sb++;$('sc-b').textContent=sb+' / 8'}cd.classList.remove('sel');cd.classList.add('placed');cd.innerHTML=b[0]+'<div style="font-size:13.5px;color:var(--ok);margin-top:3px">✔ '+b[2]+'</div>';$('bk-'+b[1]).appendChild(cd);selc=null;
+   if(!document.querySelector('.pool .card')){$('fb-b').className='fb show';$('fb-b').innerHTML='🎉 All cards sorted! Score on first try: '+sb+' / 8.'}}
+  else{bfirst[i]=bfirst[i]||0;if(!(i in bfirst))bfirst[i]=0;cd.classList.add('shake');setTimeout(()=>cd.classList.remove('shake'),400);$('fb-b').className='fb show';$('fb-b').innerHTML='✘ Not this bucket. Think: who inherited, and who built the fortune?'}
+  return}
+ if(t.dataset.s!==undefined){const i=t.dataset.s;t.parentElement.querySelectorAll('[data-s]').forEach(b=>b.classList.add('alt'));t.classList.remove('alt');$('talk'+i).classList.add('show');return}
+ if(t.dataset.h){const [i,k]=t.dataset.h.split('-'),inp=document.querySelector(`[data-d="${i}-${k}"]`),w=D[i][2][k],n=Math.min(w.length,(+inp.dataset.hn||1)+1);inp.dataset.hn=n;inp.placeholder=w.slice(0,n)+'_'.repeat(Math.max(1,w.length-n));return}
+ if(t.id==='dcheck'||t.id==='dshow'){let ok=0;D.forEach((l,i)=>{let all=true;l[2].forEach((w,k)=>{const inp=document.querySelector(`[data-d="${i}-${k}"]`);if(t.id==='dshow'){inp.value=w;}const good=inp.value.trim().toLowerCase()===w;inp.className='t '+(good?'ok':(inp.value.trim()?'no':''));if(good)ok++;else all=false});if(all||t.id==='dshow')$('rep'+i).classList.add('show')});$('sc-d').textContent=ok+' / 6';return}
+ if(t.dataset.e!==undefined){const i=+t.dataset.e,j=+t.dataset.j,it=E[i],box=$('ei'+i);if(box.dataset.done)return;const good=j===it[2];t.classList.add(good?'ok':'no');
+  if(good){box.dataset.done=1;box.classList.add('ok');box.querySelectorAll('.opt').forEach(b=>b.disabled=true);const w=it[1][it[2]];$('efb'+i).className='fb show';$('efb'+i).innerHTML='✔ <b>'+w+'</b> = '+it[3];if(!box.dataset.err){ew[i]=1;$('sc-e').textContent=Object.keys(ew).length+' / 5'}}
+  else{box.dataset.err=1;t.disabled=true}return}
+ if(t.id==='fstart'){fi=0;fsc=0;fst=0;$('fs').textContent=0;$('sc-f').textContent='0 / 8';$('ffin').className='final';$('fgame').style.display='block';t.style.display='none';fnext();return}
+ if(t.dataset.f!==undefined){fans(t.dataset.f==='1')}
+});
+document.addEventListener('change',e=>{const s=e.target;if(s.dataset.a===undefined)return;const i=+s.dataset.a,a=A[i],box=$('ai'+i);if(s.value==='')return;const good=+s.value===a[2];
+ if(good){box.className='item ok';s.disabled=true;$('afb'+i).className='fb show';$('afb'+i).innerHTML='✔ '+a[3];$('sc-a').textContent=document.querySelectorAll('#A .item.ok:not([data-err])').length+' / 6'}
+ else{box.className='item no';box.dataset.err=1;$('afb'+i).className='fb show';$('afb'+i).innerHTML='✘ Try again. Read the whole sentence.'}});
+</script></body></html>
