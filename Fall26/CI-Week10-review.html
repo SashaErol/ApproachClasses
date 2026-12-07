@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>True or False Word Check</title>
+<meta name="claude:search" content="A class quiz with 15 short True or False sentences that check the meaning of vocabulary from weeks 7 to 9 and the midterm, for A2 to B1 English learners. One sentence at a time, instant explanation, a score and a list of words to review at the end. Also called a true/false vocabulary game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one statement card at a time under a progress bar; Approach navy, red, sky. */
+:root{--bg:#f3f5f8;--card:#fff;--fg:#0b1827;--muted:#4f5d6f;--line:#cdd5df;--soft:#e9eef4;--red:#9d251a;--sky:#2a6a99;--btn:#0b1827;--btnfg:#fff;--ok:#1d6b43;--okbg:#e1f2e8;--badbg:#f9e4e1;--hl:#ffe45c;--hlfg:#0b1827;--display:"Montserrat","Helvetica Neue",Arial,sans-serif;--body:"Source Serif 4",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08131f;--card:#0f2338;--fg:#edf2f7;--muted:#a8b6c6;--line:#27455f;--soft:#14304b;--red:#f0907f;--sky:#7fbbe4;--btn:#7fbbe4;--btnfg:#08131f;--ok:#7fd1a3;--okbg:#15392b;--badbg:#3b1e1b;--hl:#e8d300;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08131f;--card:#0f2338;--fg:#edf2f7;--muted:#a8b6c6;--line:#27455f;--soft:#14304b;--red:#f0907f;--sky:#7fbbe4;--btn:#7fbbe4;--btnfg:#08131f;--ok:#7fd1a3;--okbg:#15392b;--badbg:#3b1e1b;--hl:#e8d300;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.1rem;line-height:1.55;padding-block:14px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:46rem;margin:0 auto;display:grid;gap:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{background:#fff;padding:6px 10px;border-radius:2px;display:flex}.logo img{height:30px;width:auto;display:block}
+.kick{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1{font-family:var(--display);font-size:clamp(1.6rem,4.6vw,2.4rem);line-height:1.12;margin:4px 0 0;text-wrap:balance}
+.intro{margin:0;color:var(--muted)}
+</style>
+<header>
+ <div><div class="kick">Weeks 7–9 + Midterm · A2–B1</div><h1>True or False?</h1></div>
+ <div class="logo"><img alt="Approach International Student Center" src="data:image/jpeg;base64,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"></div>
+</header>
+<p class="intro">Read each sentence. Is it true or false? Think about the meaning of the highlighted word. You will see a short explanation after each answer.</p>
+
+<style>
+.bar{height:8px;background:var(--soft);border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--sky);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-family:var(--display);font-weight:600;font-size:.85rem;color:var(--muted)}
+.meta b{color:var(--sky);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);padding:clamp(18px,4vw,32px);display:grid;gap:18px}
+.card.ok{border-color:var(--ok)}.card.no{border-color:var(--red)}
+.tag{justify-self:start;font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);border:1px dashed var(--sky);padding:3px 10px}
+.st{margin:0;font-size:clamp(1.25rem,3.4vw,1.6rem);line-height:1.45;text-wrap:pretty}
+.st mark{background:var(--hl);color:var(--hlfg);padding:0 .15em}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfb{font-family:var(--display);font-weight:700;font-size:1.1rem;min-height:60px;border:2px solid var(--btn);background:var(--btn);color:var(--btnfg);border-radius:2px;cursor:pointer}
+.tfb[disabled]{cursor:default}
+.tfb.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.tfb.no{background:var(--badbg);color:var(--red);border-color:var(--red)}
+.tfb.dim{opacity:.45}
+.why{margin:0;padding:12px 14px;border-left:4px solid var(--sky);background:var(--soft);font-size:1rem;display:grid;gap:4px}
+.why b{font-family:var(--display)}
+.why .sim{font-family:var(--display);font-size:.8rem;color:var(--muted)}
+.btn{font-family:var(--display);font-weight:600;font-size:.9rem;border:1px solid var(--btn);background:var(--btn);color:var(--btnfg);border-radius:2px;padding:12px 20px;min-height:48px;cursor:pointer;justify-self:start}
+.btn.line{background:transparent;color:var(--fg);border-color:var(--line)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (max-width:420px){.tf{gap:8px}}
+</style>
+<section id="play">
+ <div class="meta"><span id="wk">&nbsp;</span><span>Question <b id="n">1</b> / <span id="tot">15</span></span></div>
+ <div class="bar" role="progressbar" aria-label="Progress"><i id="pb"></i></div>
+ <div class="card" id="card">
+  <span class="tag" id="tag"></span>
+  <p class="st" id="st"></p>
+  <div class="tf"><button class="tfb" id="bt" type="button">True</button><button class="tfb" id="bf" type="button">False</button></div>
+  <p class="why" id="why" hidden aria-live="polite"></p>
+  <button class="btn" id="nx" type="button" hidden>Next</button>
+ </div>
+</section>
+
+<style>
+.res{background:var(--card);border:1px solid var(--line);padding:clamp(18px,4vw,32px);display:grid;gap:16px}
+.res h2{font-family:var(--display);font-size:1.5rem;margin:0}
+.big{font-family:var(--display);font-weight:700;font-size:3rem;line-height:1;color:var(--sky);font-variant-numeric:tabular-nums}
+.rv{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rv li{border:1px solid var(--line);padding:10px 14px;display:grid;gap:2px;background:var(--soft)}
+.rv b{font-family:var(--display);color:var(--red)}
+.rv span{font-size:.98rem}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section class="res" id="res" hidden>
+ <h2>Your score</h2>
+ <div class="big" id="sc">0 / 15</div>
+ <p id="msg" style="margin:0"></p>
+ <div id="rvbox" hidden><h2 style="font-size:1.1rem">Words to review</h2><ul class="rv" id="rv"></ul></div>
+ <div class="acts"><button class="btn" id="again" type="button">Play again</button></div>
+</section>
+</div>
+<script>
+const Q=[
+{w:"shut down",wk:"Week 7",s:"If a store *shuts down* for good, customers can still shop there next week.",a:false,m:"to stop working or stop operating",sim:"close; stop",why:"A store that shuts down for good is closed. Nobody can shop there."},
+{w:"stuck",wk:"Week 7",s:"If your car is *stuck* in the snow, it cannot move.",a:true,m:"not able to leave a place or move",sim:"trapped",why:"Stuck means you cannot move or leave."},
+{w:"rumor",wk:"Week 7",s:"A *rumor* is a story that everybody knows is true.",a:false,m:"a story people tell that may not be true",sim:"gossip",why:"A rumor may be true or false. Nobody has proof yet."},
+{w:"cut back",wk:"Week 8",s:"If you *cut back* on coffee, you drink more coffee than before.",a:false,m:"to use or spend less",sim:"reduce; spend less",why:"Cut back means less, not more."},
+{w:"bargain",wk:"Week 8",s:"I paid only $20 for a $200 jacket. It was a *bargain*.",a:true,m:"something you buy for a low price",sim:"a good deal",why:"A bargain is something very cheap for what you get."},
+{w:"set off",wk:"Week 8",s:"When you *set off* on a trip, you are arriving at your destination.",a:false,m:"to start a trip",sim:"leave; start out",why:"You set off at the beginning of a trip, not at the end."},
+{w:"keep track of",wk:"Week 9",s:"A parent who *keeps track of* the account checks it often to see what is happening.",a:true,m:"to watch something so you always know what is happening",sim:"follow",why:"Keep track of means you always know the situation."},
+{w:"watch out for",wk:"Week 9",s:"When a bank says “*Watch out for* scams,” it wants you to ignore them.",a:false,m:"to be careful about something that can be a problem",sim:"be careful of",why:"Watch out for is a warning. You should be careful, not ignore."},
+{w:"put in",wk:"Week 9",s:"If you *put in* $20 every month, your savings account gets bigger.",a:true,m:"to add money to an account",sim:"add; pay in",why:"Put in means add. More money goes into the account."},
+{w:"splurge",wk:"Week 9",s:"Sam saves every month, but for his birthday he decided to *splurge* on an expensive dinner.",a:true,m:"to spend more than usual on something fun",sim:"treat yourself",why:"To splurge is to spend a lot on something special."},
+{w:"bias",wk:"Midterm",s:"A news story with *bias* shows both sides of the topic fairly.",a:false,m:"an unfair preference for one side",sim:"unfairness",why:"Bias is not fair. The story supports one side."},
+{w:"turnout",wk:"Midterm",s:"The *turnout* was only 30 percent, so most people stayed home.",a:true,m:"the number of people who come to vote or to an event",sim:"attendance",why:"Turnout is how many people came. Only 30 percent voted."},
+{w:"forecast",wk:"Midterm",s:"The *forecast* says rain tomorrow, so it is a fact that it will rain.",a:false,m:"a prediction about what will probably happen",sim:"prediction",why:"A forecast is a guess about the future. It is not a fact yet."},
+{w:"nuisance",wk:"Midterm",s:"A neighbor’s loud music every night can be a *nuisance*.",a:true,m:"something that annoys you or causes small problems",sim:"a bother",why:"A nuisance is annoying, like noise every night."},
+{w:"spokesperson",wk:"Midterm",s:"A company’s *spokesperson* answered the reporters’ questions for the company.",a:true,m:"a person who speaks officially for a group or company",sim:"representative",why:"A spokesperson speaks for the company, not only for himself."}
+];
+const $=id=>document.getElementById(id);
+let order,i,score,miss;
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function sentence(s){const p=s.split('*');const el=$('st');el.textContent='';p.forEach((x,k)=>{if(k%2){const m=document.createElement('mark');m.textContent=x;el.appendChild(m)}else if(x)el.appendChild(document.createTextNode(x))})}
+function start(){order=shuf(Q.map((_,k)=>k));i=0;score=0;miss=[];$('res').hidden=true;$('play').hidden=false;show()}
+function show(){const q=Q[order[i]];$('card').className='card';$('tag').textContent=q.wk;$('wk').textContent='';sentence(q.s);
+ ['bt','bf'].forEach(id=>{const b=$(id);b.disabled=false;b.className='tfb'});
+ $('why').hidden=true;$('nx').hidden=true;$('n').textContent=i+1;$('tot').textContent=Q.length;$('pb').style.width=(i/Q.length*100)+'%';$('nx').textContent=i==Q.length-1?'See my score':'Next'}
+function pick(v){const q=Q[order[i]];const ok=v===q.a;const bt=$('bt'),bf=$('bf');bt.disabled=bf.disabled=true;
+ const chosen=v?bt:bf,right=q.a?bt:bf;
+ if(ok){score++;chosen.classList.add('ok');chosen.textContent=(v?'✓ True':'✓ False')}else{miss.push(order[i]);chosen.classList.add('no');chosen.textContent='✗ '+(v?'True':'False');right.classList.add('ok');right.textContent='✓ '+(q.a?'True':'False')}
+ (v?bf:bt).classList.add(ok?'dim':'dim');if(!ok){(v?bf:bt).classList.remove('dim')}
+ $('card').classList.add(ok?'ok':'no');
+ const w=$('why');w.textContent='';const h=document.createElement('b');h.textContent=(ok?'Correct. ':'Not quite. ')+q.w+' = '+q.m;const d=document.createElement('span');d.textContent=q.why;const s=document.createElement('span');s.className='sim';s.textContent='Similar: '+q.sim;w.append(h,d,s);w.hidden=false;
+ $('nx').hidden=false;$('nx').focus();$('pb').style.width=((i+1)/Q.length*100)+'%'}
+function fin(){$('play').hidden=true;$('res').hidden=false;$('sc').textContent=score+' / '+Q.length;
+ $('msg').textContent=score==Q.length?'Perfect! You know all 15 words.':score>=Q.length*0.8?'Very good. Check the words below and play again.':'Good try. Study the words below, then play again.';
+ const rv=$('rv');rv.textContent='';miss.forEach(k=>{const q=Q[k],li=document.createElement('li');const b=document.createElement('b');b.textContent=q.w+' ('+q.wk+')';const sp=document.createElement('span');sp.textContent=q.m;li.append(b,sp);rv.appendChild(li)});$('rvbox').hidden=!miss.length;window.scrollTo({top:0})}
+$('bt').onclick=()=>pick(true);$('bf').onclick=()=>pick(false);
+$('nx').onclick=()=>{if(i==Q.length-1)fin();else{i++;show()}};$('again').onclick=start;
+start();
+</script>
+</body>
+</html>
