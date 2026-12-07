@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Talk Warm-Ups: Chapter 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout idea: one big question per card. Highlighted words open a definition sheet. */
+:root{
+  --bg:#F4F5F7; --card:#FFFFFF; --ink:#10294A; --muted:#51647A; --line:#D5DAE0; --soft:#EAEFF5;
+  --accent:#9C2519; --sky:#2F6FA3; --btn-ink:#FFFFFF; --word:#FFF1C9; --wordline:#C8921B; --sheet:#FFFFFF;
+  --f-d:'Montserrat', Arial, sans-serif; --f-b:'Source Sans 3', Arial, sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1B31; --card:#12263F; --ink:#F4F5F7; --muted:#A9B9CB; --line:#2A486B; --soft:#1A3354;
+  --accent:#F08A7E; --sky:#6FA8D8; --btn-ink:#0B1B31; --word:#3A3317; --wordline:#E8B84A; --sheet:#16304F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1B31; --card:#12263F; --ink:#F4F5F7; --muted:#A9B9CB; --line:#2A486B; --soft:#1A3354;
+  --accent:#F08A7E; --sky:#6FA8D8; --btn-ink:#0B1B31; --word:#3A3317; --wordline:#E8B84A; --sheet:#16304F; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:19px;line-height:1.45;padding:0 16px 220px}
+.wrap{max-width:900px;margin:0 auto}
+header{padding:20px 0 6px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-d);font-weight:800;font-size:clamp(24px,5vw,34px);line-height:1.1;margin:2px 0 0;text-wrap:balance}
+.note{color:var(--muted);font-size:17px;margin:8px 0 0;max-width:64ch}
+.dots{display:flex;gap:8px;margin:14px 0 4px}
+.dot{font:inherit;font-weight:700;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.dot[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:10px}
+.topic{display:inline-block;font-family:var(--f-d);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.q{font-family:var(--f-d);font-weight:800;font-size:clamp(22px,4.2vw,30px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+.ctx{color:var(--muted);margin:0 0 14px;max-width:62ch}
+h2.s{font-family:var(--f-d);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);margin:18px 0 6px}
+ol.talk{margin:0;padding-left:24px} ol.talk li{margin:8px 0;max-width:62ch}
+button.w{font:inherit;font-weight:700;color:var(--ink);background:var(--word);border:0;border-bottom:2px solid var(--wordline);border-radius:4px;padding:0 3px;cursor:pointer}
+button.w:hover{background:var(--wordline);color:#1b1b1b}
+.bank{margin-top:18px;background:var(--soft);border-radius:14px;padding:12px 16px}
+.bank h2.s{margin:0 0 8px;color:var(--accent)}
+.bank p{margin:0 0 8px;color:var(--muted);font-size:16px}
+.bank .row{display:flex;flex-wrap:wrap;gap:8px}
+.bank button.w{font-size:17px;padding:3px 12px;border-radius:999px;border:2px solid var(--wordline)}
+.phr{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.phr span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:17px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+.btn{font-family:var(--f-d);font-weight:800;font-size:16px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:var(--btn-ink);padding:11px 24px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn[disabled]{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+/* definition sheet */
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;display:none;padding:0 12px 12px;pointer-events:none}
+#sheet.open{display:block}
+.sheetin{pointer-events:auto;max-width:900px;margin:0 auto;background:var(--sheet);border:2px solid var(--ink);border-radius:18px;padding:16px 20px 18px;box-shadow:0 -6px 24px rgba(0,0,0,.25);max-height:60vh;overflow:auto}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sh b{font-family:var(--f-d);font-weight:800;font-size:26px;line-height:1.1}
+.sh small{display:block;color:var(--muted);font-size:16px;margin-top:2px}
+.x{font:inherit;font-weight:700;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;padding:4px 14px;cursor:pointer}
+.def{font-size:21px;margin:8px 0 4px}
+.ex{margin:4px 0;color:var(--muted)}
+.ex i{color:var(--ink)}
+.src{margin:8px 0 0;font-size:16px;color:var(--muted)}
+.tag{display:inline-block;background:var(--soft);border-radius:999px;padding:1px 10px;font-size:14px;font-weight:700;color:var(--sky);margin-top:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Personal Finances · Chapter 9</div>
+  <h1>Money Talk Warm-Ups: Love, Home and Work</h1>
+  <p class="note">Share only what you want to share. You can invent details, and you can always say “pass”. Click a <button class="w" data-w="awkward" style="cursor:pointer">highlighted word</button> to see what it means.</p>
+</header>
+<div class="dots" id="dots" role="tablist" aria-label="Questions"></div>
+<main id="card"></main>
+<div class="nav">
+  <button class="btn ghost" id="back">Back</button>
+  <button class="btn" id="next">Next</button>
+</div>
+</div>
+<div id="sheet" role="dialog" aria-label="Word definition" aria-live="polite"><div class="sheetin" id="sheetin"></div></div>
+<script>
+var WORDS={
+ 'tight':{pos:'adjective (informal)',say:'TITE',def:'Having very little money to spend. “Money is tight” means “we do not have much money right now.”',ex:'Money is tight this month, so we are cooking at home.',book:'“They might drop little clues here and there, saying things like ‘Money is tight right now.’”'},
+ 'awkward':{pos:'adjective',say:'AWK-werd',def:'Uncomfortable, and not sure what to say or do.',ex:'It felt awkward to ask my friend to pay me back.',book:'“Talking about money with your partner might sound awkward, but I promise you it doesn’t have to be painful.”'},
+ 'sidestep':{pos:'verb',say:'SIDE-step',def:'To avoid a problem, a question or an argument in a clever way, without a direct fight.',ex:'She sidestepped the question about her salary by asking about the job first.',book:'“…you’re more likely to be able to sidestep the perception of being judgmental…”'},
+ 'overwhelming':{pos:'adjective',say:'oh-ver-WEL-ming',def:'So big or so strong that you do not know how to deal with it.',ex:'The paperwork for my student loan was overwhelming.',book:'“…you didn’t know anything about money and it was incredibly overwhelming.”'},
+ 'trade-off':{pos:'noun',say:'TRAYD-off',def:'Something you accept less of in order to get something else. Every choice has one.',ex:'A cheaper apartment means a longer trip to school. That is the trade-off.',book:'“…simple houses that require you to make trade-offs but allow you to get started.”'},
+ 'ballpark':{pos:'noun / adjective',say:'BAWL-park',def:'A rough number or area that is close to the right one. “In the same ballpark” means “not exactly the same, but close.”',ex:'Our ideas for the price are in the same ballpark.',book:'“We’re in the same ballpark, but how can we get to fifty-five thousand?”'}
+};
+var CARDS=[
+ {topic:'Couples and money · family',
+  q:'How did your parents handle money as a couple, and how do you want to do it?',
+  ctx:'We all learn about love and money at the same kitchen table. Think about what you saw as a child, and what you want for yourself. If you are not in a relationship, imagine your future one.',
+  talk:[
+   'Who managed the money in your parents’ home: one person, both, or nobody? How did you know?',
+   'Did your parents argue about money, or was it a topic nobody discussed? What did you learn from that?',
+   'In the book, parents drop clues like “money is {{tight}} right now” instead of asking for help. Do people in your family hint instead of saying things directly?',
+   'If you have a partner, how do you handle money today? If not, how do you imagine it in the future?',
+   'Name one thing you will do the same as your parents, and one thing you will do differently.'
+  ],
+  words:['tight','awkward'],
+  phr:['Growing up, ...','In my house, ...','What I took from that is...','I would like to avoid...','Looking ahead...']},
+ {topic:'Dating and money · talking early',
+  q:'When is the right time to talk about money with someone you date?',
+  ctx:'In the book, the author makes an agenda to discuss kids, marriage and money with his girlfriend, now his wife. Many people wait much longer. Is it smart planning or too much too soon?',
+  talk:[
+   'Is it easy, or {{awkward}}, to talk about money before a relationship gets serious? What makes it hard?',
+   'When would you bring it up: after a few dates, after a few months, before moving in, before marriage? Why?',
+   '50/50 or joint accounts? Imagine one partner earns twice as much as the other. What system would feel fair?',
+   'The book says to talk about the plan, not the person, to {{sidestep}} the feeling of being judged. What could you say to your partner about spending?',
+   'How is money talk different in the US and in your country? Is it rude to ask about salary? Do couples share everything?'
+  ],
+  words:['awkward','sidestep'],
+  phr:['The way I see it...','It would depend on...','Fairness means, to me,...','Where I come from, ...','I would feel comfortable if...']},
+ {topic:'Student loans',
+  q:'Student loans: a smart investment in yourself or a heavy weight?',
+  ctx:'In the US, many students borrow money for college and pay it back for years. The book says that paying off student loans or investing gives a similar result for many people, so the choice also depends on how you feel about debt.',
+  talk:[
+   'Do you or your family have student loans, here or in your country? If not, how is college paid for in your family?',
+   'How much do you know about how student loans work in the US: interest, monthly payments, how long people pay? What is still unclear?',
+   'In your country, is it normal to borrow for university? Who pays: the government, the parents, or the student?',
+   'The book says that if debt keeps you awake at night, pay it off fast. Is peace of mind worth more than extra growth from investing? Why?',
+   'Money for college can feel {{overwhelming}}. What would help an international student most: a class, an adviser, a website, a friend?'
+  ],
+  words:['overwhelming'],
+  phr:['As far as I know, ...','I am not sure, but...','It makes sense to me because...','What worries me is...','One advantage is... but one risk is...']},
+ {topic:'Renting, buying and living together',
+  q:'Is renting really “throwing money away”?',
+  ctx:'The book says renting is a smart choice for many people, and that the real cost of owning a house is far more than the price on the sign: interest, taxes, insurance and repairs. Yet in many countries, owning a home is the big dream.',
+  talk:[
+   'In your country, do most people rent or own their home? What do families think about renting?',
+   'What do you know about getting a mortgage? As far as you know, how is it different in your country: down payment, interest rate, number of years?',
+   'Would you rather buy a small starter house or keep renting and invest the difference? Every choice is a {{trade-off}}. What would you gain and lose?',
+   'Inheritance, help from family, living with relatives or roommates: how do these change when and how people buy a home in your country?',
+   'Have you ever lived with roommates or relatives? What did you save, and what problems did you have?'
+  ],
+  words:['trade-off','tight'],
+  phr:['In my country, it is common to...','From a financial point of view, ...','On the other hand, ...','What matters most to me is...','If I had to choose, ...']},
+ {topic:'Negotiating a salary',
+  q:'Have you ever negotiated a salary? What stops people from asking?',
+  ctx:'The book tells the story of a 25-year-old who got a 28 percent higher base salary by doing her homework. Negotiation is a skill you can practice, and it starts with what you say.',
+  talk:[
+   'Have you ever asked for more money, in a job or in a business? What happened? If not, why not?',
+   'What scares you most about negotiating: sounding greedy, losing the offer, or not knowing what to say?',
+   'The book says: do not ask yes/no questions. Instead of “Can you do $55,000?” say “We’re in the same {{ballpark}}, but how can we get to $55,000?” Why might this work better? Practice it with a partner.',
+   'The book also says never lie: no fake offers and no inflated salary. Is bargaining different in markets, offices and your culture?',
+   'A recruiter asks, “What salary do you expect?” before you know the job well. How could you {{sidestep}} giving a number too early?'
+  ],
+  words:['ballpark','sidestep'],
+  phr:['I would start by saying...','My biggest fear is...','A good strategy is to...','I did my homework, so...','Could we talk about...?']}
+];
+var i=0;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function fmt(s){return esc(s).replace(/\{\{([^}]+)\}\}/g,function(_,k){return '<button class="w" data-w="'+k+'" aria-haspopup="dialog">'+k+'</button>';});}
+function render(){
+  var c=CARDS[i];
+  document.getElementById('dots').innerHTML=CARDS.map(function(_,k){return '<button class="dot" role="tab" aria-label="Question '+(k+1)+'" aria-current="'+(k===i)+'" data-k="'+k+'">'+(k+1)+'</button>';}).join('');
+  document.getElementById('card').innerHTML=
+   '<article class="card"><span class="topic">'+esc(c.topic)+'</span><h2 class="q">'+esc(c.q)+'</h2><p class="ctx">'+esc(c.ctx)+'</p>'+
+   '<h2 class="s">Talk about it</h2><ol class="talk">'+c.talk.map(function(t){return '<li>'+fmt(t)+'</li>';}).join('')+'</ol>'+
+   '<div class="bank"><h2 class="s">Words from Chapter 9</h2><p>Click a word to see its meaning.</p><div class="row">'+c.words.map(function(k){return '<button class="w" data-w="'+k+'" aria-haspopup="dialog">'+k+'</button>';}).join('')+'</div></div>'+
+   '<h2 class="s">Phrases to help you talk</h2><div class="phr">'+c.phr.map(function(p){return '<span>'+esc(p)+'</span>';}).join('')+'</div></article>';
+  document.getElementById('back').disabled=(i===0);
+  document.getElementById('next').disabled=(i===CARDS.length-1);
+  document.getElementById('next').textContent=(i===CARDS.length-2)?'Last question':'Next';
+  closeSheet();
+}
+function openSheet(k){var w=WORDS[k];if(!w)return;
+  document.getElementById('sheetin').innerHTML='<div class="sh"><div><b>'+esc(k)+'</b><small>'+esc(w.pos)+' · say it: '+esc(w.say)+'</small><span class="tag">English / Germanic root, not Latin</span></div><button class="x" id="xc">Close</button></div>'+
+   '<p class="def">'+esc(w.def)+'</p><p class="ex">Example: <i>'+esc(w.ex)+'</i></p><p class="src">In the book (Chapter 9): '+esc(w.book)+'</p>';
+  document.getElementById('sheet').className='open';document.getElementById('xc').focus();}
+function closeSheet(){document.getElementById('sheet').className='';}
+function go(k){if(k<0||k>=CARDS.length)return;i=k;render();window.scrollTo(0,0);}
+document.getElementById('back').onclick=function(){go(i-1);};
+document.getElementById('next').onclick=function(){go(i+1);};
+document.addEventListener('click',function(e){
+  var w=e.target.closest('[data-w]');if(w){openSheet(w.getAttribute('data-w'));return;}
+  if(e.target.id==='xc'){closeSheet();return;}
+  var d=e.target.closest('[data-k]');if(d){go(+d.getAttribute('data-k'));}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeSheet();return;}
+  if(e.target.tagName==='BUTTON'&&e.target.id==='xc')return;
+  if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);
+});
+render();
+</script>
+</body>
+</html>
