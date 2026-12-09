@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashcards: Type the Word · Weeks 1–10</title>
+<style>
+:root{--navy:#1f2a44;--gold:#d9a21b;--paper:#fffdf7;--bg:#eef0f5;--ok:#1e8e4e;--bad:#c0392b;--mut:#6b7387}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:8px}
+header.top b{color:var(--navy)}
+.bar{height:8px;background:#d9dce6;border-radius:6px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.page{display:none}.page.on{display:block}
+.card{position:relative;background:var(--paper);border-radius:22px;padding:26px 20px 22px;text-align:center;box-shadow:0 1px 0 #fff inset,0 10px 24px rgba(31,42,68,.14),6px 6px 0 -1px #dfe2ec,12px 12px 0 -2px #cfd3e0;margin:0 12px 22px 0;transition:transform .35s}
+.card.flip{animation:flip .5s}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pt{font-size:34px;font-weight:800;margin:8px 0 4px;line-height:1.15}
+.cnt{color:var(--mut);font-size:14px;margin-bottom:16px}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 14px;min-height:48px}
+.slot{width:28px;height:44px;border-bottom:3px solid var(--navy);font-size:28px;font-weight:700;line-height:42px;text-transform:lowercase}
+.slot.h{color:#b5bbcb}
+.slot.sp{border-bottom-color:transparent;width:14px}
+input.ans{width:100%;font-size:20px;padding:12px 14px;border:2px solid #cfd3e0;border-radius:12px;text-align:center;background:#fff;color:var(--navy)}
+input.ans:focus{outline:none;border-color:var(--gold)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 18px;font-weight:700}
+.b1{background:var(--navy);color:#fff}.b2{background:#fff;color:var(--navy);border:2px solid var(--navy)}.b3{background:var(--gold);color:#2a2000}
+button:disabled{opacity:.4;cursor:default}
+.msg{min-height:24px;margin-top:10px;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.shake{animation:sh .35s}@keyframes sh{20%{transform:translateX(-8px)}60%{transform:translateX(8px)}100%{transform:none}}
+.done{background:#e8f6ee;box-shadow:0 10px 24px rgba(31,42,68,.14),6px 6px 0 -1px #cfe9da,12px 12px 0 -2px #bfe0cd}
+.big{font-size:40px;font-weight:800;color:var(--ok);margin:4px 0 2px}
+.warn{display:none;background:#fdecea;color:var(--bad);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px;font-weight:600}
+h1{font-size:26px;margin:6px 0}h2{font-size:21px;margin:18px 0 6px}p.s{color:var(--mut);margin:4px 0 12px}
+.list{display:grid;gap:8px;margin:12px 0}
+.li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 1px 3px rgba(31,42,68,.12)}
+.li .en{font-weight:800;font-size:18px;flex:1}.li .p{color:var(--mut);flex:1.3;font-size:15px}
+.sp{cursor:pointer}
+.ib{background:var(--navy);color:#fff;border-radius:50%;width:38px;height:38px;padding:0;font-size:17px}
+.sec{background:#fff;border-radius:16px;padding:14px;margin:14px 0;box-shadow:0 2px 8px rgba(31,42,68,.1)}
+.q{margin:14px 0 18px}.q .t{font-weight:700;margin-bottom:8px;line-height:1.4}
+.opts{display:grid;gap:8px}.opts.g2{grid-template-columns:1fr 1fr}
+.o{background:#f3f4f9;border:2px solid transparent;text-align:left;font-weight:600;padding:10px 12px}
+.o.good{background:#d8f1e2;border-color:var(--ok)}.o.no{background:#fbe0dc;border-color:var(--bad);opacity:.7}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt button{background:#f3f4f9;text-align:left;font-weight:600;border:2px solid transparent;padding:10px}
+.mt button.sel{border-color:var(--gold);background:#fff4d6}.mt button.ok{background:#d8f1e2;border-color:var(--ok)}.mt button.no{background:#fbe0dc;border-color:var(--bad)}
+.sc{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-radius:12px;padding:8px 14px;margin-bottom:10px;display:flex;justify-content:space-between;font-weight:700}
+.tag{font-size:12px;background:var(--gold);color:#2a2000;border-radius:20px;padding:2px 10px;font-weight:800;margin-left:6px}
+.fin{text-align:center;padding:22px 10px}
+</style></head><body><div class="wrap">
+<div class="warn" id="warn">🔇 Sound did not play. Check your volume, turn off silent mode, or try Chrome/Safari.</div>
+
+<!-- INTRO -->
+<section class="page on" id="p0">
+ <div class="card"><div class="lab">Approach · English for Real Life</div>
+ <h1>Type the Word</h1>
+ <p class="s">20 flashcards from Weeks 1–10. Read the Portuguese word and type the English word.</p>
+ <p class="s">💡 <b>Hint</b> shows the vowels. 🔊 <b>Listen</b> at the end.</p>
+ <div class="row"><button class="b3" onclick="start()">Start</button></div></div>
+</section>
+
+<!-- CARDS -->
+<section class="page" id="p1">
+ <header class="top"><span>Card <b id="n">1</b> / 20</span><span>First try: <b id="fs">0</b></span></header>
+ <div class="bar"><i id="pb"></i></div>
+ <div class="card" id="card">
+  <div class="lab">Português</div>
+  <div class="pt" id="pt"></div>
+  <div class="cnt" id="cnt"></div>
+  <div class="slots" id="slots"></div>
+  <input class="ans" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the English word" aria-label="English word">
+  <div class="msg" id="msg"></div>
+  <div class="row" id="r1">
+   <button class="b2" id="hint">💡 Hint</button>
+   <button class="b1" id="chk">Check</button>
+  </div>
+  <div class="row" id="r2" style="display:none">
+   <button class="ib" id="spk" aria-label="Listen">🔊</button>
+   <button class="b3" id="nxt">Next →</button>
+  </div>
+ </div>
+ <div class="row" style="margin-top:-6px"><button class="b2" id="skip" style="display:none">Show answer</button></div>
+</section>
+
+<!-- LISTEN -->
+<section class="page" id="p2">
+ <div class="fin"><div class="lab">Great work!</div><h1>You finished 20 cards</h1>
+ <p class="s">First try without hints: <b id="res"></b> / 20</p></div>
+ <h2>🔊 Listen and repeat</h2>
+ <p class="s">Tap a word to listen. Say it out loud 2 times.</p>
+ <div class="row" style="margin:0 0 10px"><button class="b1" id="all">▶ Listen to all</button><button class="b2" id="stop">■ Stop</button></div>
+ <div class="list" id="list"></div>
+ <div class="row"><button class="b3" onclick="show('p3');scrollTo(0,0)">Go to Practice →</button></div>
+</section>
+
+<!-- PRACTICE -->
+<section class="page" id="p3">
+ <h1>Practice</h1>
+ <div class="sc"><span>Score</span><span><span id="ps">0</span> / 20</span></div>
+ <div class="sec"><h2 style="margin-top:0">1. Choose the missing word <span class="tag">10</span></h2><div id="mcq"></div></div>
+ <div class="sec"><h2 style="margin-top:0">2. Choose the best Portuguese translation <span class="tag">5</span></h2><div id="tr"></div></div>
+ <div class="sec"><h2 style="margin-top:0">3. Match the beginning with the ending <span class="tag">5</span></h2><p class="s">Tap a beginning, then tap its ending.</p><div class="mt"><div id="mL"></div><div id="mR"></div></div></div>
+ <div class="fin" id="fin" style="display:none"><h1>🎉 Practice complete</h1><p class="s">Your score: <b id="fsc"></b> / 20</p><div class="row"><button class="b1" onclick="location.reload()">Play again</button></div></div>
+</section>
+</div>
+<script>
+const W=[["nose","nariz"],["elbow","cotovelo"],["throat","garganta"],["stomach","estômago"],["pain","dor"],["fever","febre"],["medicine","remédio"],["appointment","consulta"],["insurance","seguro"],["lease","contrato de aluguel"],["landlord","proprietário (do imóvel)"],["rent","aluguel"],["neighbor","vizinho"],["lawyer","advogado"],["schedule","horário"],["napkin","guardanapo"],["guest","convidado"],["budget","orçamento"],["fee","taxa"],["tip","gorjeta"]];
+const $=id=>document.getElementById(id);
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$(id).classList.add('on')}
+/* ---- audio ---- */
+let voice=null;
+function pick(){const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));voice=vs.find(v=>/natural|premium|enhanced|neural|samantha|google us/i.test(v.name))||vs[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function warn(){$('warn').style.display='block'}
+function say(t,cb){
+ if(!('speechSynthesis' in window)){warn();return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=.8;
+ u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')warn()};if(cb)u.onend=cb;speechSynthesis.speak(u)}
+/* ---- cards ---- */
+let order,i=0,tries=0,hinted=false,first=0,missed=false;
+function start(){order=shuf(W);i=0;first=0;show('p1');load()}
+function load(){
+ const [en,pt]=order[i];tries=0;hinted=false;missed=false;
+ $('n').textContent=i+1;$('fs').textContent=first;$('pb').style.width=(i/20*100)+'%';
+ $('pt').textContent=pt;$('cnt').textContent=en.length+' letters';
+ $('card').className='card';$('msg').textContent='';$('msg').className='msg';
+ $('inp').value='';$('inp').disabled=false;$('r1').style.display='flex';$('r2').style.display='none';$('skip').style.display='none';
+ $('hint').disabled=false;$('chk').disabled=false;draw();setTimeout(()=>$('inp').focus(),50)}
+function draw(rev){
+ const en=order[i][0],v=($('inp').value||'').toLowerCase();
+ $('slots').innerHTML=[...en].map((ch,k)=>{
+  const typed=v[k];let cls='slot',tx='';
+  if(rev){tx=ch}else if(typed){tx=typed}else if(hinted&&'aeiou'.includes(ch)){tx=ch;cls+=' h'}
+  return `<span class="${cls}">${tx}</span>`}).join('')}
+$('inp').addEventListener('input',()=>{$('inp').value=$('inp').value.replace(/[^a-zA-Z]/g,'').slice(0,order[i][0].length+2);draw()});
+$('inp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('r2').style.display==='flex'?next():check()}});
+$('hint').onclick=()=>{hinted=true;$('hint').disabled=true;draw();$('inp').focus()};
+function ok(v,en){v=v.toLowerCase().trim();return v===en||(en==='neighbor'&&v==='neighbour')}
+function check(){
+ const v=$('inp').value;if(!v.trim())return;const en=order[i][0];
+ if(ok(v,en)){
+  if(tries===0&&!hinted&&!missed)first++;
+  $('fs').textContent=first;$('inp').value=en;draw(true);$('inp').disabled=true;
+  $('msg').textContent='✔ Correct!';$('msg').className='msg ok';$('card').classList.add('done','flip');
+  $('r1').style.display='none';$('r2').style.display='flex';$('skip').style.display='none';say(en);$('nxt').focus()
+ }else{
+  tries++;$('msg').textContent='Try again';$('msg').className='msg bad';$('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake');
+  if(tries>=2)$('skip').style.display='inline-block'}}
+$('chk').onclick=check;
+$('skip').onclick=()=>{missed=true;const en=order[i][0];$('inp').value=en;draw(true);$('inp').disabled=true;$('msg').textContent='Answer: '+en;$('msg').className='msg';$('r1').style.display='none';$('r2').style.display='flex';$('skip').style.display='none';say(en)};
+$('spk').onclick=()=>say(order[i][0]);
+function next(){i++;if(i>=20){finish()}else load()}
+$('nxt').onclick=next;
+function finish(){$('pb').style.width='100%';$('res').textContent=first;show('p2');scrollTo(0,0);
+ $('list').innerHTML=W.map(([e,p],k)=>`<div class="li"><button class="ib" data-k="${k}" aria-label="Listen ${e}">🔊</button><span class="en">${e}</span><span class="p">${p}</span></div>`).join('');
+ document.querySelectorAll('#list .ib').forEach(b=>b.onclick=()=>say(W[b.dataset.k][0]))}
+let playing=false;
+function playAll(k){if(!playing||k>=W.length){playing=false;$('all').textContent='▶ Listen to all';return}say(W[k][0],()=>setTimeout(()=>playAll(k+1),700))}
+$('all').onclick=()=>{playing=true;$('all').textContent='… playing';playAll(0)};
+$('stop').onclick=()=>{playing=false;speechSynthesis.cancel();$('all').textContent='▶ Listen to all'};
+/* ---- practice ---- */
+let score=0,done=0;
+function add(p){if(p)score++;done++;$('ps').textContent=score;if(done===20){$('fin').style.display='block';$('fsc').textContent=score;$('fin').scrollIntoView({behavior:'smooth'})}}
+const MC=[
+["I need to make an ____ with the dentist.",["insurance","appointment","budget","lease"],1],
+["I have a sore ____ and it hurts to swallow.",["throat","nose","elbow","stomach"],0],
+["He has a high ____ and feels very hot.",["fee","pain","medicine","fever"],3],
+["Take this ____ twice a day, with water.",["tip","rent","medicine","lease"],2],
+["We signed a one-year ____ for the apartment.",["lease","fee","tip","insurance"],0],
+["I pay $1,500 in ____ every month.",["budget","fee","rent","tip"],2],
+["My health ____ pays for most of the doctor visit.",["appointment","rent","budget","insurance"],3],
+["We need a monthly ____ to save money.",["fee","budget","tip","lease"],1],
+["The bank charges a monthly ____.",["fee","tip","rent","insurance"],0],
+["Leave a 20% ____ for the server.",["budget","fee","rent","tip"],3]];
+$('mcq').innerHTML=MC.map((q,k)=>`<div class="q"><div class="t">${k+1}. ${q[0].replace('____','<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</div><div class="opts g2" data-k="${k}" data-f="1">${q[1].map((o,j)=>`<button class="o" data-j="${j}">${o}</button>`).join('')}</div></div>`).join('');
+const TR=[
+["He has a red <b>nose</b> from the cold.",["Ele está com o nariz vermelho por causa do frio.","Ele está com a orelha vermelha por causa do frio.","Ele está com o nariz vermelho por causa do sol."],0],
+["I hurt my <b>elbow</b> when I fell.",["Machuquei o joelho quando caí.","Machuquei o ombro quando caí.","Machuquei o cotovelo quando caí."],2],
+["I feel a sharp <b>pain</b> in my back.",["Sinto uma dor leve no braço.","Sinto uma dor aguda nas costas.","Sinto frio nas costas."],1],
+["My <b>neighbor</b> is very noisy.",["Meu chefe é muito barulhento.","Meu vizinho é muito simpático.","Meu vizinho é muito barulhento."],2],
+["We need a <b>lawyer</b> for the contract.",["Precisamos de um advogado para o contrato.","Precisamos de um médico para o contrato.","Precisamos de um advogado para o aluguel."],0]];
+$('tr').innerHTML=TR.map((q,k)=>`<div class="q"><div class="t">${k+1}. ${q[0]}</div><div class="opts" data-k="${k}" data-f="2">${q[1].map((o,j)=>`<button class="o" data-j="${j}">${o}</button>`).join('')}</div></div>`).join('');
+document.querySelectorAll('.opts').forEach(g=>{let tried=false,fin=false;g.querySelectorAll('.o').forEach(b=>b.onclick=()=>{
+ if(fin||b.disabled)return;const k=+g.dataset.k,j=+b.dataset.j,ans=(g.dataset.f==='1'?MC:TR)[k][g.dataset.f==='1'?2:2];
+ if(j===ans){b.classList.add('good');fin=true;g.querySelectorAll('.o').forEach(x=>{if(x!==b&&!x.classList.contains('no'))x.disabled=true});add(!tried)}
+ else{b.classList.add('no');b.disabled=true;tried=true}})});
+const MT=[["My <b>stomach</b> hurts, so I","can’t eat anything."],["My <b>landlord</b> will fix","the heater tomorrow."],["Please check your <b>schedule</b> and","tell me a good time."],["Put a <b>napkin</b>","on your lap."],["A good <b>guest</b> brings","a small gift for the host."]];
+const R=shuf(MT.map((m,k)=>[m[1],k]));let sel=null,mt={};
+$('mL').innerHTML=MT.map((m,k)=>`<button data-k="${k}" style="width:100%;margin-bottom:8px">${m[0]}</button>`).join('');
+$('mR').innerHTML=R.map(r=>`<button data-k="${r[1]}" style="width:100%;margin-bottom:8px">${r[0]}</button>`).join('');
+document.querySelectorAll('#mL button').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;document.querySelectorAll('#mL button.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b});
+document.querySelectorAll('#mR button').forEach(b=>b.onclick=()=>{
+ if(!sel||b.classList.contains('ok'))return;const k=sel.dataset.k;
+ if(b.dataset.k===k){sel.classList.remove('sel');sel.classList.add('ok');b.classList.add('ok');add(!mt[k]);sel=null}
+ else{mt[k]=true;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600)}});
+</script></body></html>
