@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Holiday Talk Warm-Up</title>
+<meta name="claude:search" content="Five speaking warm-up cards for an advanced English class about winter holidays: Christmas and gift exchange, wrapping up the year, New Year resolutions, superstitions about new beginnings, and family quarrels. Each card has a question, gerund and infinitive patterns to use, a partner follow-up, and a model answer to reveal. Clean serif look with orange and blue pattern highlights; also called a discussion card activity.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#FBF8F1;--card:#FFFFFF;--ink:#1F2A3C;--mute:#5E6878;--line:#E3DCCB;--navy:#1F3A5F;--coral:#D9482B;--teal:#23877B;--gold:#B7791F;--prep:#FFD08A;--obj:#A9D6FF;--chip:#F3EEE0;--accent:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A24;--card:#1D2634;--ink:#EEF1F6;--mute:#A4AEBF;--line:#33405A;--navy:#8FB4EA;--coral:#FF8A6B;--teal:#59C9BA;--gold:#F2B134;--prep:#8A5A12;--obj:#1F4F7F;--chip:#262F42;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141A24;--card:#1D2634;--ink:#EEF1F6;--mute:#A4AEBF;--line:#33405A;--navy:#8FB4EA;--coral:#FF8A6B;--teal:#59C9BA;--gold:#F2B134;--prep:#8A5A12;--obj:#1F4F7F;--chip:#262F42;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5;padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+h1{font-size:1.5rem;margin:0;text-wrap:balance}
+.sub{font:600 .72rem/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 4px;font:.8rem system-ui,sans-serif;color:var(--mute)}
+.p,.o{padding:1px 6px;border-radius:5px;color:var(--ink);font-weight:600}
+.p{background:var(--prep)}.o{background:var(--obj)}
+.dots{display:flex;gap:8px;margin:14px 0}
+.dots button{flex:1;height:8px;border:0;border-radius:4px;background:var(--line);cursor:pointer;padding:0}
+.dots button.on{background:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:12px;padding:22px 22px 18px;min-height:360px}
+.tag{font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.q{font-size:1.45rem;line-height:1.35;margin:10px 0 16px;text-wrap:balance}
+.lab{font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.98rem}
+.follow{font-style:italic;margin:0}
+.model{margin-top:12px;border-left:4px solid var(--accent);background:var(--chip);padding:10px 14px;border-radius:0 8px 8px 0}
+.model b{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+button.act{font:600 .9rem system-ui,sans-serif;border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:8px;padding:8px 14px;cursor:pointer}
+button.act:hover{background:var(--accent);color:var(--bg)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.nav button{font:600 .95rem system-ui,sans-serif;background:var(--navy);color:var(--bg);border:0;border-radius:8px;padding:10px 20px;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.hint{font:.78rem system-ui,sans-serif;color:var(--mute);text-align:center;margin-top:10px}
+@media (max-width:480px){.q{font-size:1.2rem}.card{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Holiday Talk · Warm-Up</h1><span class="sub">Gerunds &amp; Infinitives · Week 10</span></header>
+<div class="legend"><span><span class="p">preposition</span> → -ing</span><span><span class="o">object</span> → to + verb</span></div>
+<div class="dots" id="dots" role="tablist" aria-label="Questions"></div>
+<section class="card" id="card" aria-live="polite"></section>
+<div class="nav"><button id="prev">← Back</button><button id="next">Next →</button></div>
+<p class="hint">Work in pairs and switch. Use at least two patterns. Arrow keys also work.</p>
+</main>
+<script>
+const Q=[
+{c:'var(--navy)',tag:'1 · Christmas and gift exchange',
+ q:'What do you look forward to most about the holidays? Has anyone ever persuaded you to join a gift exchange, and do you recommend it?',
+ chips:['look forward [to] + -ing','can’t resist + -ing','persuade {sb} + to + verb','recommend + -ing'],
+ follow:'Is there a tradition you wouldn’t let anyone change?',
+ model:'I **look forward to seeing** my cousins every December, but I **can’t resist eating** too many cookies. Last year my sister **persuaded me to join** a gift exchange, and I **recommend doing** it with a price limit.'},
+{c:'var(--teal)',tag:'2 · Wrapping up the year',
+ q:'Looking back at this year: what did you succeed in doing, what did you struggle to do, and what do you regret?',
+ chips:['succeed [in] + -ing','struggle / fail + to + verb','regret + -ing','deserve + to + verb'],
+ follow:'What do you deserve to celebrate this year?',
+ model:'This year I **succeeded in saving** some money, but I **struggled to find** time for exercise, and I **regret spending** so much on takeout.'},
+{c:'var(--coral)',tag:'3 · New Year resolutions',
+ q:'What do you resolve to do in the new year, and what do you want to stop putting off?',
+ chips:['resolve / aim + to + verb','stop / put off + -ing','keep + -ing','remind {sb} + to + verb'],
+ follow:'What do you keep putting off? Who could persuade you to start?',
+ model:'I **resolve to save** more money, and I’m going to **stop putting off** the dentist. My brother will **remind me to keep** going.'},
+{c:'var(--gold)',tag:'4 · Superstitions about new beginnings',
+ q:'Which New Year traditions or superstitions does your family follow? Would you risk breaking one, or do you avoid doing certain things for luck?',
+ chips:['insist [on] + -ing','risk / avoid + -ing','tend + to + verb','warn {sb} + (not) to + verb'],
+ follow:'Have you ever been warned not to do something because it brings bad luck?',
+ model:'My grandmother **insists on eating** twelve grapes at midnight. I wouldn’t **risk skipping** it! I also **avoid cleaning** on New Year’s Day.'},
+{c:'var(--navy)',tag:'5 · Family quarrels over long holidays',
+ q:'What tends to cause arguments in families during long holidays? What do you advise people to do to avoid them?',
+ chips:['tend + to + verb','avoid + -ing','advise {sb} + to + verb','apologize [for] + -ing'],
+ follow:'Has someone ever forced you to attend a family event? How did you cope with being there?',
+ model:'Arguments **tend to start** when everyone is stuck inside. To **avoid fighting**, I **advise everyone to take** a walk, and I **apologize for raising** my voice afterward.'}
+];
+let i=0;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmt=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="p">$1</span>').replace(/\{([^}]+)\}/g,'<span class="o">$1</span>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+function render(){
+  const d=Q[i];
+  document.documentElement.style.setProperty('--accent',d.c);
+  $('card').innerHTML='<div class="tag">'+esc(d.tag)+'</div><h2 class="q">'+esc(d.q)+'</h2>'+
+   '<div class="lab">Use at least two</div><div class="chips">'+d.chips.map(c=>'<span class="chip">'+fmt(c)+'</span>').join('')+'</div>'+
+   '<div class="lab">Ask your partner</div><p class="follow">'+esc(d.follow)+'</p>'+
+   '<div id="model" class="model" hidden><div class="lab" style="margin-top:0">Model answer</div>'+fmt(d.model)+'</div>'+
+   '<div class="row"><button class="act" id="rv">Show model answer</button></div>';
+  $('rv').onclick=()=>{const m=$('model');m.hidden=!m.hidden;$('rv').textContent=m.hidden?'Show model answer':'Hide model answer'};
+  document.querySelectorAll('#dots button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  $('prev').disabled=i===0;$('next').disabled=i===Q.length-1;
+}
+$('dots').innerHTML=Q.map((_,k)=>'<button aria-label="Question '+(k+1)+'"></button>').join('');
+document.querySelectorAll('#dots button').forEach((b,k)=>b.onclick=()=>{i=k;render()});
+$('prev').onclick=()=>{if(i>0){i--;render()}};$('next').onclick=()=>{if(i<Q.length-1){i++;render()}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+render();
+</script>
+</body>
+</html>
