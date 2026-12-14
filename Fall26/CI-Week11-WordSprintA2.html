@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>True or False Word Sprint A2–B1</title>
+<meta name="claude:search" content="A timed True or False vocabulary sprint for A2 to B1 English learners. Short sentences test whether you remember the exact meaning of everyday expressions such as get together, cut back on, splurge and rainy-day fund. Choose 20 random sentences or all 34. You answer against a countdown bar, earn speed and streak points, see a short explanation after each answer, then get a score and a review list. Also called a true/false word game or quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: start screen, then one statement card under a countdown bar, then results. Approach navy, red, sky. */
+:root{--bg:#f3f5f8;--card:#fff;--fg:#0b1827;--muted:#4f5d6f;--line:#cdd5df;--soft:#e9eef4;--red:#9d251a;--sky:#2a6a99;--btn:#0b1827;--btnfg:#fff;--ok:#1d6b43;--okbg:#e1f2e8;--badbg:#f9e4e1;--hl:#ffe45c;--hlfg:#0b1827;--display:"Montserrat","Helvetica Neue",Arial,sans-serif;--body:"Source Serif 4",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08131f;--card:#0f2338;--fg:#edf2f7;--muted:#a8b6c6;--line:#27455f;--soft:#14304b;--red:#f0907f;--sky:#7fbbe4;--btn:#7fbbe4;--btnfg:#08131f;--ok:#7fd1a3;--okbg:#15392b;--badbg:#3b1e1b;--hl:#e8d300;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08131f;--card:#0f2338;--fg:#edf2f7;--muted:#a8b6c6;--line:#27455f;--soft:#14304b;--red:#f0907f;--sky:#7fbbe4;--btn:#7fbbe4;--btnfg:#08131f;--ok:#7fd1a3;--okbg:#15392b;--badbg:#3b1e1b;--hl:#e8d300;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.1rem;line-height:1.55;padding-block:14px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:46rem;margin:0 auto;display:grid;gap:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{background:#fff;padding:6px 10px;border-radius:2px;display:flex}.logo img{height:30px;width:auto;display:block}
+.kick{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1{font-family:var(--display);font-size:clamp(1.6rem,4.6vw,2.4rem);line-height:1.12;margin:4px 0 0;text-wrap:balance}
+.intro{margin:0;color:var(--muted)}
+.btn{font-family:var(--display);font-weight:600;font-size:.9rem;border:1px solid var(--btn);background:var(--btn);color:var(--btnfg);border-radius:2px;padding:12px 20px;min-height:48px;cursor:pointer;justify-self:start}
+.btn.line{background:transparent;color:var(--fg);border-color:var(--line)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+</style>
+<header>
+ <div><div class="kick">Exam words · A2–B1</div><h1>True or False Word Sprint</h1></div>
+ <div class="logo"><img alt="Approach International Student Center" src="data:image/jpeg;base64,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"></div>
+</header>
+
+<style>
+.start{background:var(--card);border:1px solid var(--line);padding:clamp(18px,4vw,32px);display:grid;gap:16px}
+.start h2{font-family:var(--display);font-size:1.2rem;margin:0}
+.start ul{margin:0;padding-left:1.2em}.start li{margin:2px 0}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.mode{font-family:var(--display);font-weight:600;font-size:.85rem;background:transparent;color:var(--fg);border:2px solid var(--line);border-radius:2px;padding:10px 16px;min-height:48px;cursor:pointer;text-align:left}
+.mode small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+.mode[aria-pressed="true"]{border-color:var(--sky);background:var(--soft)}
+</style>
+<section class="start" id="start">
+ <p class="intro" style="margin:0">Read each sentence. Is it <b>True</b> or <b>False</b>? The sentences are new, so think about what the highlighted word <i>really</i> means. You will see the meaning after each answer.</p>
+ <div><h2>Points</h2><ul>
+  <li>Correct answer: <b>10</b> points</li>
+  <li>Speed bonus: up to <b>+5</b> for a quick answer</li>
+  <li>Streak bonus: <b>+3</b> from the third correct answer in a row</li></ul></div>
+ <div><h2>Choose your speed</h2>
+  <div class="modes" id="modes">
+   <button class="mode" type="button" data-s="10" aria-pressed="false">Sprint<small>10 seconds each</small></button>
+   <button class="mode" type="button" data-s="15" aria-pressed="true">Normal<small>15 seconds each</small></button>
+   <button class="mode" type="button" data-s="0" aria-pressed="false">Relaxed<small>no timer, no speed bonus</small></button>
+  </div></div>
+ <div><h2>Choose the length</h2>
+  <div class="modes" id="lens">
+   <button class="mode" type="button" data-n="20" aria-pressed="true">Short round<small>20 random sentences</small></button>
+   <button class="mode" type="button" data-n="0" aria-pressed="false">All words<small>all 34 sentences</small></button>
+  </div></div>
+ <button class="btn" id="go" type="button">Start the sprint</button>
+ <p class="intro" style="margin:0;font-size:.9rem">Keys: <b>T</b> = True, <b>F</b> = False, <b>Enter</b> = Next.</p>
+</section>
+
+<style>
+.bar{height:10px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--sky)}
+.bar.low i{background:var(--red)}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--display);font-weight:600;font-size:.85rem;color:var(--muted)}
+.meta b{color:var(--sky);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);padding:clamp(18px,4vw,32px);display:grid;gap:18px}
+.card.ok{border-color:var(--ok)}.card.no{border-color:var(--red)}
+.tag{justify-self:start;font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);border:1px dashed var(--sky);padding:3px 10px}
+.st{margin:0;font-size:clamp(1.25rem,3.4vw,1.6rem);line-height:1.45;text-wrap:pretty}
+.st mark{background:var(--hl);color:var(--hlfg);padding:0 .15em}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfb{font-family:var(--display);font-weight:700;font-size:1.1rem;min-height:64px;border:2px solid var(--btn);background:var(--btn);color:var(--btnfg);border-radius:2px;cursor:pointer}
+.tfb[disabled]{cursor:default}
+.tfb.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.tfb.no{background:var(--badbg);color:var(--red);border-color:var(--red)}
+.tfb.dim{opacity:.45}
+.why{margin:0;padding:12px 14px;border-left:4px solid var(--sky);background:var(--soft);font-size:1rem;display:grid;gap:4px}
+.why b{font-family:var(--display)}
+.why .sim{font-family:var(--display);font-size:.8rem;color:var(--muted)}
+.pts{font-family:var(--display);font-weight:700;color:var(--ok)}
+@media (max-width:420px){.tf{gap:8px}}
+</style>
+<section id="play" hidden>
+ <div class="meta"><span>Question <b id="n">1</b> / <b id="tot">20</b></span><span>Streak <b id="stk">0</b></span><span>Points <b id="pt">0</b></span></div>
+ <div class="bar" id="bar" role="progressbar" aria-label="Time left"><i id="tb"></i></div>
+ <div class="card" id="card">
+  <span class="tag">Is it true?</span>
+  <p class="st" id="st"></p>
+  <div class="tf"><button class="tfb" id="bt" type="button">True</button><button class="tfb" id="bf" type="button">False</button></div>
+  <p class="why" id="why" hidden aria-live="polite"></p>
+  <button class="btn" id="nx" type="button" hidden>Next</button>
+ </div>
+</section>
+
+<style>
+.res{background:var(--card);border:1px solid var(--line);padding:clamp(18px,4vw,32px);display:grid;gap:16px}
+.res h2{font-family:var(--display);font-size:1.5rem;margin:0}
+.big{font-family:var(--display);font-weight:700;font-size:3rem;line-height:1;color:var(--sky);font-variant-numeric:tabular-nums}
+.sub{font-family:var(--display);font-weight:600;color:var(--muted)}
+.rv{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rv li{border:1px solid var(--line);padding:10px 14px;display:grid;gap:2px;background:var(--soft)}
+.rv b{font-family:var(--display);color:var(--red)}
+.rv span{font-size:.98rem}
+.rv .sim{font-family:var(--display);font-size:.8rem;color:var(--muted)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+details{border:1px solid var(--line);background:var(--card);padding:10px 14px}
+summary{font-family:var(--display);font-weight:600;cursor:pointer;min-height:32px}
+details .rv{margin-top:10px}
+.lis{font-family:var(--display);font-weight:600;font-size:.74rem;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:2px;padding:4px 10px;min-height:32px;cursor:pointer;justify-self:start;margin-top:4px}
+</style>
+<section class="res" id="res" hidden>
+ <h2>Sprint finished</h2>
+ <div class="big" id="sc">0 / 20</div>
+ <div class="sub" id="pts"></div>
+ <p id="msg" style="margin:0"></p>
+ <div id="rvbox" hidden><h2 style="font-size:1.1rem">Words to review</h2><ul class="rv" id="rv"></ul></div>
+ <details><summary>All 34 words in this sprint</summary><ul class="rv" id="all"></ul></details>
+ <div class="acts"><button class="btn" id="again" type="button">Play again</button><button class="btn line" id="home" type="button">Change speed</button></div>
+</section>
+</div>
+<script>
+/* w = word, s = sentence (*highlight*), a = true or false, m = meaning, sim = similar, why = explanation */
+const Q=[{"w": "get together", "s": "My cousins live in different cities, but we *get together* every summer at my grandmother’s house.", "a": true, "m": "to meet as a group of people", "sim": "meet up; come together", "why": "Get together means to meet. The cousins meet every summer."}, {"w": "feast", "s": "For my birthday, my mother cooked a *feast*: soup, meat, rice, salad and three desserts.", "a": true, "m": "a very big, special meal", "sim": "a big dinner; banquet", "why": "A feast is a big special meal with a lot of food."}, {"w": "help out", "s": "My neighbor is old, so I *help out* by carrying her bags from the store.", "a": true, "m": "to help with a job or a problem", "sim": "give a hand; pitch in", "why": "Help out means to help. Carrying bags is help."}, {"w": "set off", "s": "The hikers *set off* at dawn to reach the top before noon.", "a": true, "m": "to start a trip", "sim": "leave; start out", "why": "Set off means to start a trip. The hikers began early."}, {"w": "cut back on", "s": "My doctor said I should *cut back on* salt, so now I use less in my food.", "a": true, "m": "to use or spend less of something", "sim": "reduce; spend less", "why": "Cut back on means less. Now he uses less salt."}, {"w": "bargain", "s": "I bought a very good TV for half the usual price. It was a *bargain*.", "a": true, "m": "something you buy for a low price", "sim": "a good deal", "why": "A bargain is something good that costs less than normal."}, {"w": "splurge", "s": "I usually save money, but for our anniversary I decided to *splurge* on a fancy restaurant.", "a": true, "m": "to spend a lot of money on something special", "sim": "treat yourself", "why": "To splurge is to spend more than usual on something special."}, {"w": "urge", "s": "Teachers *urge* students to read every day because it helps them learn.", "a": true, "m": "to strongly ask someone to do something", "sim": "strongly advise", "why": "Urge is stronger than ask. The teachers really want students to read."}, {"w": "watch out for", "s": "Please *watch out for* ice on the steps. It is very slippery.", "a": true, "m": "to be careful about something that can be a problem", "sim": "be careful of", "why": "Watch out for is a warning: be careful of the ice."}, {"w": "toss-up", "s": "Both teams are strong, so the game is a *toss-up*. Nobody knows who will win.", "a": true, "m": "a choice or contest where both sides have the same chance", "sim": "a 50-50 chance", "why": "A toss-up is when you cannot say who will win or what will happen."}, {"w": "forecast", "s": "According to the *forecast*, it will be sunny tomorrow, so we can have the picnic.", "a": true, "m": "a statement about what will probably happen, often the weather", "sim": "prediction", "why": "A forecast tells you what the weather will probably be."}, {"w": "turnout", "s": "Many people came to the school meeting. The *turnout* was high.", "a": true, "m": "the number of people who come to an event or to vote", "sim": "attendance", "why": "Turnout is how many people come. A high turnout means many came."}, {"w": "stuck", "s": "The truck got *stuck* in the mud and could not move.", "a": true, "m": "not able to move or leave a place", "sim": "trapped", "why": "Stuck means you cannot move. The truck was in the mud."}, {"w": "take it easy", "s": "After a hard week at work, I like to *take it easy* on Sunday and do nothing special.", "a": true, "m": "to relax and not work hard", "sim": "relax; rest", "why": "Take it easy means to relax and not do much."}, {"w": "look forward to", "s": "I *look forward to* my vacation because I need a rest.", "a": true, "m": "to feel happy about something that will happen", "sim": "be excited about", "why": "Look forward to means you are happy about a future event."}, {"w": "pleased", "s": "She was *pleased* with her grade because she studied hard.", "a": true, "m": "happy and satisfied", "sim": "happy; glad", "why": "Pleased means happy about something, like a good grade."}, {"w": "rise", "s": "Bread prices *rose* last year, so now it costs more.", "a": true, "m": "to go up", "sim": "go up; increase", "why": "Rise means go up. Rose is the past form."}, {"w": "plunge", "s": "If the temperature *plunges* overnight, it changes only a little.", "a": false, "m": "to fall very fast and by a lot", "sim": "drop fast; fall", "why": "Plunge means a big, fast fall. It is not a small change."}, {"w": "whisked out", "s": "If a singer is *whisked out* of a hotel, she leaves very slowly.", "a": false, "m": "taken away very fast", "sim": "rushed away", "why": "Whisked out means taken away quickly, not slowly."}, {"w": "revamp", "s": "The school *revamped* its library, so nothing is different now.", "a": false, "m": "to change something to make it look new and better", "sim": "renew; update", "why": "Revamp means to change and improve. Something is different."}, {"w": "issue", "s": "An *issue* with your phone is a good thing that makes it work better.", "a": false, "m": "a problem or an important topic", "sim": "problem", "why": "An issue is a problem. It does not help your phone."}, {"w": "launch", "s": "A company *launches* a new product when it stops selling it.", "a": false, "m": "to start something new, like a product or an app", "sim": "start; introduce", "why": "Launch means to start something new, not to stop it."}, {"w": "nuisance", "s": "A *nuisance* is something that helps you a lot.", "a": false, "m": "something that annoys you or causes small problems", "sim": "a bother; an annoyance", "why": "A nuisance is annoying, like loud noise every night."}, {"w": "put in", "s": "If you *put in* $50, your bank account has $50 less.", "a": false, "m": "to add money to an account", "sim": "add; pay in", "why": "Put in means add. The account gets more money."}, {"w": "keep track of", "s": "If you *keep track of* your homework, you never know what you have to do.", "a": false, "m": "to watch something so you always know what is happening", "sim": "follow; monitor", "why": "Keep track of means you always know the situation."}, {"w": "rainy-day fund", "s": "A *rainy-day fund* is money for a vacation in a sunny place.", "a": false, "m": "money you save for a problem or an emergency", "sim": "emergency savings", "why": "A rainy-day fund is for bad times, not for fun."}, {"w": "look back on", "s": "When you *look back on* last year, you think about what will happen next year.", "a": false, "m": "to think about the past", "sim": "remember; think back", "why": "Look back on is about the past, not the future."}, {"w": "sign up", "s": "When you *sign up* for a class, you leave the class.", "a": false, "m": "to put your name on a list to join something", "sim": "register; enroll", "why": "Sign up means to join, not to leave."}, {"w": "take a break", "s": "When you *take a break*, you work harder and never stop.", "a": false, "m": "to stop for a short time to rest", "sim": "rest; pause", "why": "A break is a short stop. You do not work harder."}, {"w": "rumor", "s": "A *rumor* is always a fact that the news has checked.", "a": false, "m": "a story people tell that may not be true", "sim": "gossip", "why": "A rumor may be false. Nobody has checked it."}, {"w": "tell the difference", "s": "If you cannot *tell the difference* between two coats, they look very different.", "a": false, "m": "to see how two things are not the same", "sim": "notice a difference", "why": "If you cannot tell the difference, the coats look almost the same."}, {"w": "get tired of", "s": "If you *get tired of* a song, you like it more every time.", "a": false, "m": "to stop enjoying something because you have had too much of it", "sim": "get bored with", "why": "Get tired of means you do not like it anymore."}, {"w": "fix", "s": "To *fix* a broken phone means to buy a new one.", "a": false, "m": "to repair something that is broken", "sim": "repair", "why": "Fix means repair, not replace."}, {"w": "cancel", "s": "If the school *cancels* the trip, the trip will happen as planned.", "a": false, "m": "to decide that something will not happen", "sim": "call off", "why": "Cancel means the event will not happen."}];
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const ROUND=20;
+let secs=15,len=20,order,i,score,pts,streak,miss,locked,t0,timer;
+document.querySelectorAll('#modes .mode').forEach(b=>b.onclick=()=>{secs=+b.dataset.s;document.querySelectorAll('#modes .mode').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelectorAll('#lens .mode').forEach(b=>b.onclick=()=>{len=+b.dataset.n;document.querySelectorAll('#lens .mode').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function sentence(s){const el=$('st');el.textContent='';s.split('*').forEach((x,k)=>{if(k%2){const m=document.createElement('mark');m.textContent=x;el.appendChild(m)}else if(x)el.appendChild(document.createTextNode(x))})}
+function pick(){if(!len)return shuf(Q);const T=shuf(Q.filter(q=>q.a)).slice(0,ROUND/2),F=shuf(Q.filter(q=>!q.a)).slice(0,ROUND/2);return shuf(T.concat(F))}
+function start(){order=pick();i=0;score=0;pts=0;streak=0;miss=[];$('start').hidden=true;$('res').hidden=true;$('play').hidden=false;$('tot').textContent=order.length;show()}
+function tick(){const left=Math.max(0,secs*1000-(Date.now()-t0));$('tb').style.width=(left/(secs*1000)*100)+'%';$('bar').classList.toggle('low',left<3000);$('bar').setAttribute('aria-valuenow',Math.ceil(left/1000));if(left<=0){clearInterval(timer);answer(null)}}
+function show(){const q=order[i];locked=false;$('card').className='card';sentence(q.s);
+ ['bt','bf'].forEach(id=>{const b=$(id);b.disabled=false;b.className='tfb';b.textContent=id=='bt'?'True':'False'});
+ $('why').hidden=true;$('nx').hidden=true;$('n').textContent=i+1;$('stk').textContent=streak;$('pt').textContent=pts;
+ clearInterval(timer);$('bar').hidden=!secs;$('tb').style.width='100%';$('bar').classList.remove('low');
+ $('nx').textContent=i==order.length-1?'See my score':'Next';
+ if(secs){t0=Date.now();timer=setInterval(tick,100)}}
+function answer(v){if(locked)return;locked=true;clearInterval(timer);const q=order[i];const ok=v===q.a;const bt=$('bt'),bf=$('bf');bt.disabled=bf.disabled=true;
+ const left=secs?Math.max(0,secs*1000-(Date.now()-t0)):0;let gain=0;
+ if(ok){score++;streak++;gain=10+(secs?Math.ceil(left/(secs*1000)*5):0)+(streak>=3?3:0);pts+=gain}else{streak=0;miss.push(q)}
+ const chosen=v===true?bt:v===false?bf:null,right=q.a?bt:bf;
+ if(ok){chosen.classList.add('ok');chosen.textContent='✓ '+(v?'True':'False');(v?bf:bt).classList.add('dim')}
+ else{if(chosen){chosen.classList.add('no');chosen.textContent='✗ '+(v?'True':'False')}right.classList.add('ok');right.textContent='✓ '+(q.a?'True':'False')}
+ $('card').classList.add(ok?'ok':'no');
+ const w=$('why');w.textContent='';const h=document.createElement('b');h.textContent=(ok?'Correct. ':v===null?'Time is up. ':'Not quite. ')+q.w+' = '+q.m;
+ const d=document.createElement('span');d.textContent=q.why;const s=document.createElement('span');s.className='sim';s.textContent='Similar: '+q.sim;
+ w.append(h,d,s);if(ok){const p=document.createElement('span');p.className='pts';p.textContent='+'+gain+' points';w.append(p)}
+ w.hidden=false;$('stk').textContent=streak;$('pt').textContent=pts;$('nx').hidden=false;$('nx').focus()}
+function item(q,box){const li=document.createElement('li');const b=document.createElement('b');b.textContent=q.w;const sp=document.createElement('span');sp.textContent=q.m;const sm=document.createElement('span');sm.className='sim';sm.textContent='Similar: '+q.sim;const l=document.createElement('button');l.type='button';l.className='lis';l.textContent='Listen';l.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q.w.replace(/\s*\/.*/,''));u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};li.append(b,sp,sm,l);box.appendChild(li)}
+function fin(){$('play').hidden=true;$('res').hidden=false;const n=order.length;$('sc').textContent=score+' / '+n;$('pts').textContent=pts+' points'+(secs?'':' (Relaxed mode: no speed bonus)');
+ $('msg').textContent=score==n?'Perfect! You know all these words.':score>=n*0.8?'Very good. Look at the words below and try again.':score>=n*0.6?'Good job. Study the words below, then play again.':'Keep practicing. Read the meanings below and try again.';
+ const rv=$('rv');rv.textContent='';const seen=new Set();miss.forEach(q=>{if(!seen.has(q.w)){seen.add(q.w);item(q,rv)}});$('rvbox').hidden=!miss.length;
+ const all=$('all');all.textContent='';Q.slice().sort((x,y)=>x.w.localeCompare(y.w)).forEach(q=>item(q,all));window.scrollTo({top:0})}
+$('go').onclick=start;
+$('bt').onclick=()=>answer(true);$('bf').onclick=()=>answer(false);
+$('nx').onclick=()=>{if(i==order.length-1)fin();else{i++;show()}};
+$('again').onclick=start;
+$('home').onclick=()=>{$('res').hidden=true;$('start').hidden=false;window.scrollTo({top:0})};
+document.addEventListener('keydown',e=>{if($('play').hidden||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
+ if(!locked){if(k=='t')answer(true);else if(k=='f')answer(false)}else if(k=='enter'&&e.target!==$('nx')&&!$('nx').hidden){$('nx').click()}});
+</script>
+</body>
+</html>
