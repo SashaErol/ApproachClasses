@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snowed In: Grammar Review Trail</title>
+<style>
+:root{--ink:#1d2433;--cream:#fff8ec;--paper:#fffdf7;--night:#14213d;--night2:#22345a;--amber:#f4b860;--ice:#bfe3f5;--berry:#c8553d;--pine:#2f7d5b;--muted:#6b7488;
+--l1:#3b9c7a;--l2:#3d86c6;--l3:#8a5fc2;--l4:#c8553d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#2a3f68}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#14213d 0%,#22345a 55%,#37507d 100%);background-attachment:fixed}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.7;
+background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(3px 3px at 150px 60px,#fff,transparent),radial-gradient(2px 2px at 60px 180px,#fff,transparent),radial-gradient(1.5px 1.5px at 180px 150px,#fff,transparent);
+background-size:200px 200px;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:40px 200px}}
+@media (prefers-reduced-motion:reduce){.snow{animation:none}*{animation:none!important;transition:none!important}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+.top{color:#fff;text-align:center;padding:10px 0 4px}
+.top h1{font-size:clamp(26px,6vw,38px);letter-spacing:.3px}
+.top p{margin:6px 0 0;color:var(--ice)}
+.panel{background:var(--paper);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.25);margin:14px 0}
+.rules{display:grid;gap:8px;font-size:15px}
+.rules div{display:flex;gap:10px;align-items:flex-start}
+.score-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#fff;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;margin:12px 0}
+.score-strip b{font-size:22px;color:var(--amber)}
+.lvl-h{color:#fff;margin:22px 4px 8px;display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:19px}
+.badge{display:inline-block;font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:3px 10px;letter-spacing:.4px}
+.l1{background:var(--l1)}.l2{background:var(--l2)}.l3{background:var(--l3)}.l4{background:var(--l4)}
+.st{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);border:0;border-radius:16px;padding:12px 14px;margin:8px 0;cursor:pointer;font:inherit;color:inherit;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .12s}
+.st:hover,.st:focus-visible{transform:translateY(-2px);outline:3px solid var(--amber)}
+.st .ic{font-size:30px;width:44px;text-align:center}
+.st .tt{font-weight:700;font-size:17px}
+.st .ds{font-size:13.5px;color:var(--muted)}
+.st .sc{margin-left:auto;text-align:right;font-weight:700;white-space:nowrap;font-size:15px}
+.st .sc small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.st.done{background:#eef8f1}
+.bar-top{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;background:var(--amber);color:#3b2a00;box-shadow:0 3px 0 #c58f35}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #c58f35}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:rgba(255,255,255,.15);color:#fff;box-shadow:none;padding:8px 14px}
+.btn.hint{background:#fff3cf;color:#7a5200;box-shadow:0 3px 0 #e3c777;padding:8px 14px;font-size:14px}
+.btn.big{font-size:18px;padding:14px 26px}
+.chip{background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+.chip.gold{background:var(--amber);color:#3b2a00}
+.q{font-size:clamp(18px,4.6vw,22px);line-height:1.45;margin:6px 0 14px}
+.q .gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--amber);text-align:center;font-weight:700;color:var(--berry)}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-size:17px;text-align:left;padding:13px 15px;border-radius:12px;border:2px solid #d9d4c6;background:#fff;cursor:pointer;color:inherit}
+.opt:hover:not(:disabled){border-color:var(--amber);background:#fff9e8}
+.opt.ok{background:#d9f3e3;border-color:var(--pine)}
+.opt.no{background:#fbdcd5;border-color:var(--berry)}
+.opt.gone{opacity:.25;text-decoration:line-through;pointer-events:none}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:15.5px;line-height:1.45}
+.fb.ok{background:#d9f3e3}.fb.no{background:#fbdcd5}
+.hintbox{margin-top:10px;background:#fff3cf;border-left:5px solid var(--amber);padding:10px 12px;border-radius:8px;font-size:15px}
+.prog{height:8px;background:#e6e1d3;border-radius:999px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--l1);width:0;transition:width .3s}
+.time{height:12px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.time i{display:block;height:100%;background:var(--amber);width:100%}
+.time.low i{background:var(--berry)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.right{margin-left:auto}
+.card-front{text-align:center;padding:26px 10px 10px}
+.card-front .verb{font-family:Georgia,serif;font-size:clamp(34px,10vw,54px);color:var(--night)}
+.card-front .ask{display:inline-block;margin-top:6px;background:var(--night);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+input.type{font:inherit;font-size:22px;text-align:center;width:min(320px,90%);padding:12px;border-radius:12px;border:3px solid #d9d4c6;margin-top:16px}
+input.type:focus{outline:none;border-color:var(--amber)}
+input.type.ok{border-color:var(--pine);background:#d9f3e3}input.type.no{border-color:var(--berry);background:#fbdcd5}
+.forms{margin-top:10px;font-size:17px;color:var(--muted);min-height:26px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match button{font:inherit;font-size:15.5px;text-align:left;padding:11px 12px;border-radius:12px;border:2px solid #d9d4c6;background:#fff;cursor:pointer;color:inherit;min-height:56px}
+.match button.sel{border-color:var(--l2);background:#e3f0fb}
+.match button.hit{background:#d9f3e3;border-color:var(--pine);pointer-events:none}
+.match button.bad{background:#fbdcd5;border-color:var(--berry)}
+.match button.glow{animation:glow .7s 3;border-color:var(--amber)}
+@keyframes glow{50%{background:#ffe9a8}}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;border-radius:12px;background:#f3efe2;margin:8px 0}
+.tile{font:inherit;font-size:17px;padding:8px 12px;border-radius:10px;border:2px solid #cfc7b0;background:#fff;cursor:pointer;color:inherit}
+.tile.used{opacity:.25;pointer-events:none}
+.answer{background:#fff;border:2px dashed var(--amber)}
+.sent{line-height:2.3;font-size:clamp(18px,4.5vw,21px)}
+.tok{cursor:pointer;padding:3px 5px;border-radius:6px;border:2px solid transparent}
+.tok:hover{background:#fff3cf}
+.tok.ok{background:#d9f3e3;border-color:var(--pine)}.tok.no{background:#fbdcd5;border-color:var(--berry)}
+.cloze{line-height:2.6;font-size:clamp(17px,4.2vw,20px)}
+.cloze select{font:inherit;font-size:16px;padding:4px 6px;border-radius:8px;border:2px solid #cfc7b0;background:#fff;max-width:150px}
+.cloze select.ok{border-color:var(--pine);background:#d9f3e3}.cloze select.no{border-color:var(--berry);background:#fbdcd5}
+.cloze .gn{font-weight:700;color:var(--l2);font-size:14px}
+.cloze .hb{font:inherit;font-size:13px;border:0;background:#fff3cf;border-radius:8px;padding:2px 7px;cursor:pointer;color:#7a5200}
+.cloze .corr{color:var(--pine);font-weight:700;font-size:15px}
+.res{text-align:center}
+.res .big{font-size:56px;color:var(--amber);font-family:Georgia,serif;font-weight:700}
+.res .rank{font-size:22px;font-family:Georgia,serif;margin:6px 0}
+.small{font-size:13.5px;color:var(--muted)}
+.footer{color:var(--ice);text-align:center;margin-top:24px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main id="app"></main>
+<script>
+const app=document.getElementById('app');
+let timer=null;
+const clr=()=>{if(timer){clearInterval(timer);timer=null}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const LV={
+ 1:{tag:'A2',name:'Level 1 · Warm-Up Fire',pts:2,cost:1,cls:'l1'},
+ 2:{tag:'A2+',name:'Level 2 · Cozy Cabin',pts:3,cost:1,cls:'l2'},
+ 3:{tag:'B1−',name:'Level 3 · Snowdrift',pts:4,cost:2,cls:'l3'},
+ 4:{tag:'B1',name:'Level 4 · Blizzard Boss',pts:6,cost:3,cls:'l4'}
+};
+const score={};
+
+/* ---------- CONTENT ---------- */
+const VERBS=[["freeze","froze","frozen"],["wear","wore","worn"],["drive","drove","driven"],["buy","bought","bought"],["lend","lent","lent"],["forget","forgot","forgotten"],["hide","hid","hidden"],["break","broke","broken"],["build","built","built"],["fly","flew","flown"],["write","wrote","written"],["steal","stole","stolen"],["send","sent","sent"],["lose","lost","lost"],["bring","brought","brought"],["feel","felt","felt"],["leave","left","left"],["give","gave","given"],["spend","spent","spent"],["catch","caught","caught"],["teach","taught","taught"],["sell","sold","sold"],["choose","chose","chosen"],["ride","rode","ridden"]];
+
+// q: [sentence, answer, wrong1, wrong2, hint]
+const Q1=[
+ ["Look at those dark clouds! It ___ snow soon.","is going to","was","has","Prediction from evidence now: you can see it. Which form is about the future?"],
+ ["My mom ___ hot chocolate every winter evening.","makes","make","making","Habit + she. What happens to the verb with he / she / it?"],
+ ["We ___ a movie when the power went out.","were watching","watch","have watched","One action was in progress when another action interrupted it."],
+ ["There isn’t ___ snow on the road today.","any","some","a","Negative sentence + a noun you can’t count."],
+ ["My brother is ___ than me at skating.","better","more good","best","Comparing two people. Good has an irregular comparative."],
+ ["You ___ wear a hat. It’s freezing!","should","might","are","You are giving advice."],
+ ["I ___ my grandparents since last Christmas.","haven’t seen","didn’t see","don’t see","Since + a starting point means the situation continues until now."],
+ ["How ___ is this scarf? — Ten dollars.","much","many","long","You are asking about a price."]
+];
+const MATCH=[
+ ["If the snow keeps falling,","we’ll build a snowman tomorrow."],
+ ["My cousin, who lives far away,","calls us every Sunday."],
+ ["I’m looking forward to","seeing my family on video chat."],
+ ["We stayed inside because","the roads were icy."],
+ ["She has lived in Boston","since she was a student."],
+ ["This is the blanket","that my aunt made for me."],
+ ["I’d rather drink tea","than coffee at night."]
+];
+const SHOP={
+ text:"Last weekend, Lena went to the winter market. She wanted to buy a present {1} her sister, who lives {2} away in another country. There weren’t {3} cheap scarves, so she looked at the wool hats. One hat was {4} expensive: it cost $80! She didn’t have {5} money for it. “I’ve been looking for a gift {6} 10 a.m.,” she told the clerk.",
+ bank:["for","far","any","too","enough","since","much","many"],
+ gaps:[
+  {a:"for",h:"A present ___ someone: which preposition shows the receiver?"},
+  {a:"far",h:"Lives ___ away: not near. Think of distance."},
+  {a:"any",h:"Negative sentence with a plural noun you can count."},
+  {a:"too",h:"More than is good: “too + adjective”."},
+  {a:"enough",h:"Not ___ money: the amount she needs. It comes before the noun here."},
+  {a:"since",h:"A starting point in time (10 a.m.), not a length of time."}
+ ]
+};
+const ORDER=[
+ {s:"We have lived in this apartment for three years.",h:"Present perfect: subject + have + past participle."},
+ {s:"She has never seen so much snow before.",h:"Never goes between has and the past participle."},
+ {s:"Dad cooked dinner while the kids were playing outside.",h:"Start with who did the first action: Dad cooked…"},
+ {s:"I’m too tired to go shopping tonight.",h:"too + adjective + to + verb."},
+ {s:"The neighbor whose car is blue shoveled our driveway.",h:"Whose connects the neighbor with the car."}
+];
+const SPRINT2=[
+ ["I’ve lived here ___ 2022.","since","for","ago"],
+ ["We’ve waited ___ an hour.","for","since","ago"],
+ ["She moved to Canada five years ___.","ago","for","since"],
+ ["Have you ___ tried snowshoeing?","ever","yet","ago"],
+ ["I haven’t finished my shopping ___.","yet","ever","since"],
+ ["We saw that movie two weeks ___.","ago","for","yet"],
+ ["They have known each other ___ they were kids.","since","for","ago"],
+ ["It’s been snowing ___ Monday.","since","for","ago"],
+ ["I’ve ___ bought all the gifts. Now I can relax!","already","yet","ago"],
+ ["He has ___ been to a big family reunion. He’s very shy.","never","ago","since"]
+];
+// spot: sentence, index of wrong word, fixed sentence, topic hint, explanation
+const SPOT=[
+ ["My sister has went to the store to buy gloves.",3,"My sister has gone to the store to buy gloves.","Check the verb form after has.","After has/have we need the past participle: gone."],
+ ["We didn’t have some snow last year, so the kids were sad.",3,"We didn’t have any snow last year, so the kids were sad.","Negative sentences use a different word than some.","Use any in negatives."],
+ ["I’m looking forward to see my cousins next month.",4,"I’m looking forward to seeing my cousins next month.","What comes after the preposition to in this expression?","Look forward to + -ing."],
+ ["The man who’s car broke down asked us for help.",2,"The man whose car broke down asked us for help.","Is it a contraction (who is) or something that shows belonging?","Whose shows possession."],
+ ["She lives in Chicago since 2022 and misses her family.",1,"She has lived in Chicago since 2022 and misses her family.","Since 2022 means from the past until now.","With since we use the present perfect: has lived."],
+ ["If it will snow tomorrow, we will stay home.",2,"If it snows tomorrow, we will stay home.","What tense follows if in a real future condition?","After if use the present simple, not will."]
+];
+const LETTER={
+ text:"Hi Mom! It has been three weeks {1} we last talked on video. Yesterday it snowed all day, so I {2} at home and made soup. I’m {3} to cook better now. My neighbor, {4} is from Spain, gave me a great recipe. I really miss {5} dinner with you and Dad. I wish you {6} here to see the snow!",
+ gaps:[
+  {a:"since",o:["since","for","ago"],h:"Starting point: “…three weeks since we last talked”."},
+  {a:"stayed",o:["stayed","have stayed","was staying"],h:"Finished time: yesterday."},
+  {a:"learning",o:["learning","learn","learned"],h:"I’m ___ : present continuous."},
+  {a:"who",o:["who","which","whose"],h:"The neighbor is a person."},
+  {a:"having",o:["having","have","to have"],h:"After miss we use the -ing form."},
+  {a:"were",o:["were","are","will be"],h:"Wish + a past form for an unreal situation now."}
+ ]
+};
+const BOSS=[
+ ["If I ___ more time, I would visit my family every month.","had","have","will have","Second conditional: if + past simple, would + verb."],
+ ["I ___ for this bus for twenty minutes, and it still hasn’t come.","have been waiting","am waiting","waited","Action started in the past, still going on, with a length of time."],
+ ["The scarf ___ my grandmother knitted for me is my favorite.","that","whose","who","The scarf is a thing, and the pronoun is the object of knitted."],
+ ["She’s thinking about ___ a part-time job to save money.","getting","to get","get","After a preposition use the -ing form."],
+ ["This sweater ___ in Peru by hand.","is made","makes","is making","The sweater doesn’t do the action. Passive voice."],
+ ["We ___ living in such cold weather when we moved here, but now we love it.","weren’t used to","didn’t use to","aren’t used to","Past + not familiar with + -ing."]
+];
+
+/* ---------- STATIONS ---------- */
+const ST=[
+ {id:'cards',icon:'🧊',title:'Verb Flash Sprint',level:1,mins:2,timed:60,type:'cards',n:12,desc:'Irregular verbs · 60-second sprint · no hints'},
+ {id:'quiz1',icon:'⛄',title:'Snow Day Quiz',level:1,mins:4,type:'quiz',q:Q1,desc:'Everyday A2 grammar · 8 questions'},
+ {id:'match',icon:'🧦',title:'Cozy Evening Matches',level:1,mins:3,type:'match',desc:'Match the two halves · 6 pairs'},
+ {id:'shop',icon:'🛍️',title:'Winter Market Gaps',level:2,mins:5,type:'cloze',data:SHOP,desc:'Fill the gaps from the word bank'},
+ {id:'order',icon:'🧶',title:'Word Order Workshop',level:2,mins:5,type:'order',desc:'Build the sentence · 5 sentences'},
+ {id:'sprint2',icon:'⏱️',title:'Since / For / Ago Sprint',level:2,mins:2,timed:50,type:'quiz',q:SPRINT2,n:8,desc:'Present perfect signals · 50-second sprint · no hints'},
+ {id:'spot',icon:'🔍',title:'Snowdrift Detective',level:3,mins:5,type:'spot',desc:'Find the mistake in each sentence'},
+ {id:'letter',icon:'💌',title:'A Letter From Far Away',level:3,mins:5,type:'cloze',data:LETTER,desc:'Choose the right form · 6 gaps'},
+ {id:'boss',icon:'🌨️',title:'Blizzard Boss',level:4,mins:6,type:'quiz',q:BOSS,desc:'Intermediate challenge · 6 big questions'}
+];
+ST.forEach(s=>{const n=s.type==='cards'?s.n:s.type==='match'?6:s.type==='cloze'?s.data.gaps.length:s.type==='order'?ORDER.length:s.type==='spot'?SPOT.length:(s.n||s.q.length);s.count=n;s.max=n*LV[s.level].pts});
+const TOTAL=ST.reduce((a,s)=>a+s.max,0);
+const earned=()=>Object.values(score).reduce((a,s)=>a+s.got,0);
+
+/* ---------- HOME ---------- */
+function home(){
+ clr();
+ const done=Object.keys(score).length;
+ let h=`<div class="top"><h1>❄️ Snowed In ❄️</h1><p>Grammar Review Trail · Weeks 1–11 · about 35 minutes</p></div>
+ <div class="panel"><div class="rules">
+  <div>🧭 <span>Play the stations in order, from <b>A2</b> up to the <b>Blizzard Boss</b>.</span></div>
+  <div>⭐ <span>Higher levels give more points: <b>2 → 3 → 4 → 6</b> per question.</span></div>
+  <div>💡 <span><b>Hint cards</b> help you, but you lose points: <b>−1</b> (Levels 1–2), <b>−2</b> (Level 3), <b>−3</b> (Boss).</span></div>
+  <div>⏱️ <span>Only the two <b>sprints</b> have a timer. Everything else: take your time!</span></div>
+ </div></div>
+ <div class="score-strip"><span>Your points</span><span><b>${earned()}</b> / ${TOTAL}</span><span>${done} / ${ST.length} stations</span></div>`;
+ [1,2,3,4].forEach(l=>{
+  h+=`<div class="lvl-h"><span class="badge ${LV[l].cls}">${LV[l].tag}</span>${LV[l].name}<span class="small" style="color:var(--ice)">· ${LV[l].pts} pts each</span></div>`;
+  ST.filter(s=>s.level===l).forEach(s=>{
+   const sc=score[s.id];
+   h+=`<button class="st ${sc?'done':''}" data-id="${s.id}"><span class="ic">${s.icon}</span><span><div class="tt">${s.title}</div><div class="ds">${s.desc} · ~${s.mins} min</div></span><span class="sc">${sc?`${sc.got} / ${s.max}`:`up to ${s.max}`}<small>${sc?'played ✓ (tap to replay)':'points'}</small></span></button>`;
+  });
+ });
+ if(done===ST.length){
+  const p=earned()/TOTAL;
+  const r=p<.4?['Snowflake ❄️','Good start. Replay a station and try for more!']:p<.65?['Snowman ⛄','Nice work. You are warming up!']:p<.85?['Cabin Hero 🏡','Great job. You are ready for the test!']:['Blizzard Master 🌨️','Excellent! You know your grammar!'];
+  h+=`<div class="panel res"><div class="small">TRAIL COMPLETE</div><div class="big">${earned()}</div><div class="small">out of ${TOTAL} points</div><div class="rank">${r[0]}</div><div>${r[1]}</div></div>`;
+ }
+ h+=`<div class="footer">Replaying a station replaces your old score for that station.</div>`;
+ app.innerHTML=h;
+ app.querySelectorAll('.st').forEach(b=>b.onclick=()=>intro(ST.find(s=>s.id===b.dataset.id)));
+ window.scrollTo(0,0);
+}
+
+function shell(st,inner,extra=''){
+ const L=LV[st.level];
+ app.innerHTML=`<div class="bar-top"><button class="btn ghost" id="back">← Map</button><span class="badge ${L.cls}">${L.tag}</span><span class="chip">${st.icon} ${st.title}</span>${extra}</div><div class="panel">${inner}</div>`;
+ document.getElementById('back').onclick=home;
+ window.scrollTo(0,0);
+}
+
+const HOWTO={
+ cards:"You see a verb. Type the form that is asked for (past simple or past participle) and press Enter. 60 seconds, 12 cards at most. The faster you go, the more cards you can play. No hints in sprints.",
+ quiz:"Choose the best answer. If you are stuck, use a hint card: you get a clue and one wrong answer disappears, but you lose points.",
+ match:"Tap a left half, then its right half. A mistake on a pair means no points for that pair. A hint glows the correct match.",
+ cloze:"Choose the right word for each gap, then press Check. The 💡 button next to a gap gives a clue, but costs points.",
+ order:"Tap the words in the correct order. Press Check when you finish. A hint shows the first words.",
+ spot:"Each sentence has one mistake. Tap the wrong word. One try only. A hint tells you what to look at."
+};
+function intro(st){
+ const L=LV[st.level];
+ const hintLine=st.timed?'No hints here. Fast fingers!':`Hint cards: <b>−${L.cost}</b> point${L.cost>1?'s':''} each.`;
+ shell(st,`<h2>${st.icon} ${st.title}</h2><p class="small">${st.desc}</p>
+ <p>${st.type==='quiz'&&st.timed?'Choose the correct word as fast as you can. You have '+st.timed+' seconds. Each answer scores right away.':HOWTO[st.type]}</p>
+ <p><b>${L.pts} points</b> per correct answer. ${hintLine}${st.timed?'<br><b>Timer: '+st.timed+' seconds.</b>':''}</p>
+ <div class="row"><button class="btn big" id="go">${st.timed?'Start the sprint':'Let’s go'}</button></div>`);
+ document.getElementById('go').onclick=()=>RUN[st.type](st);
+}
+
+function finish(st,got,extra){
+ clr();
+ score[st.id]={got,max:st.max};
+ const p=got/st.max;
+ const m=p>=.85?'Fantastic! ⭐⭐⭐':p>=.6?'Well done! ⭐⭐':p>=.3?'Good try! ⭐':'Keep practicing. Try again!';
+ shell(st,`<div class="res"><div class="small">${st.title.toUpperCase()}</div><div class="big">${got}</div><div class="small">out of ${st.max} points</div><div class="rank">${m}</div>${extra||''}
+ <div class="row" style="justify-content:center"><button class="btn" id="again">Play again</button><button class="btn" id="map">Back to the map</button></div></div>`);
+ document.getElementById('again').onclick=()=>RUN[st.type](st);
+ document.getElementById('map').onclick=home;
+}
+const pbar=(i,n)=>`<div class="prog"><i style="width:${Math.round(i/n*100)}%"></i></div>`;
+const ptsChip=v=>`<span class="chip gold" id="pts">⭐ ${v}</span>`;
+
+/* ---------- RUNNERS ---------- */
+const RUN={};
+
+/* flash cards (typed, timed) */
+RUN.cards=function(st){
+ const L=LV[st.level];
+ const deck=shuffle(VERBS).slice(0,st.n).map(v=>({v,ask:Math.random()<.5?1:2}));
+ let i=0,got=0,t0=Date.now(),locked=false,over=false;
+ function end(){over=true;clr();finish(st,got,`<p class="small">${i} card${i===1?'':'s'} played.</p>`)}
+ function show(){
+  if(i>=deck.length)return end();
+  const c=deck[i];locked=false;
+  shell(st,`${pbar(i,deck.length)}<div class="time" id="tm"><i></i></div>
+  <div class="card-front"><div class="verb">${c.v[0]}</div><div class="ask">${c.ask===1?'past simple':'past participle'}</div>
+  <div><input class="type" id="inp" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="your answer"></div>
+  <div class="forms" id="forms"></div></div>
+  <div class="row"><button class="btn" id="chk">Check</button><button class="btn ghost" id="skip" style="background:#e3dfd2;color:#444">Pass</button></div>`,ptsChip(got));
+  const inp=document.getElementById('inp');inp.focus();
+  tick();
+  function submit(skip){
+   if(locked)return;locked=true;
+   const ans=inp.value.trim().toLowerCase();
+   const right=c.ask===1?[c.v[1]]:(c.v[0]==='get'?[c.v[2],'gotten']:[c.v[2]]);
+   const ok=!skip&&right.includes(ans);
+   if(ok){got+=L.pts;}
+   inp.classList.add(ok?'ok':'no');inp.disabled=true;
+   document.getElementById('forms').innerHTML=`${c.v[0]} → <b>${c.v[1]}</b> → <b>${c.v[2]}</b>`;
+   const pc=document.getElementById('pts');if(pc)pc.textContent='⭐ '+got;
+   i++;setTimeout(()=>{if(!over)show()},ok?650:1500);
+  }
+  document.getElementById('chk').onclick=()=>submit(false);
+  document.getElementById('skip').onclick=()=>submit(true);
+  inp.onkeydown=e=>{if(e.key==='Enter')submit(false)};
+ }
+ function tick(){
+  clr();
+  timer=setInterval(()=>{
+   const left=st.timed-(Date.now()-t0)/1000;
+   const tm=document.getElementById('tm');
+   if(left<=0){return end()}
+   if(tm){tm.firstElementChild.style.width=(left/st.timed*100)+'%';tm.classList.toggle('low',left<10)}
+  },100);
+ }
+ show();
+};
+
+/* multiple choice (normal + timed sprint) */
+RUN.quiz=function(st){
+ const L=LV[st.level];
+ const qs=shuffle(st.q).slice(0,st.n||st.q.length);
+ let i=0,got=0,t0=Date.now(),over=false;
+ function show(){
+  if(over)return;
+  if(i>=qs.length)return finish(st,got);
+  const q=qs[i];
+  let opts=shuffle([q[1],q[2],q[3]]);let hinted=false,answered=false;
+  const sentence=esc(q[0]).replace('___','<span class="gap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+  function paint(){
+   shell(st,`${pbar(i,qs.length)}${st.timed?'<div class="time" id="tm"><i></i></div>':''}
+   <div class="q">${sentence}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+   <div id="hb"></div><div id="fb"></div>
+   <div class="row" id="ctl">${st.timed?'':`<button class="btn hint" id="hint">💡 Hint card (−${L.cost})</button>`}</div>`,ptsChip(got));
+   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b));
+   const h=document.getElementById('hint');if(h)h.onclick=useHint;
+   if(st.timed)runTimer();
+  }
+  function useHint(){
+   if(hinted||answered)return;hinted=true;
+   const wrong=opts.filter(o=>o!==q[1]);const rm=wrong[Math.floor(Math.random()*wrong.length)];
+   app.querySelectorAll('.opt').forEach(b=>{if(b.textContent===rm)b.classList.add('gone')});
+   document.getElementById('hb').innerHTML=`<div class="hintbox">💡 ${esc(q[4])}<br><small>One wrong answer was removed. −${L.cost} point${L.cost>1?'s':''}</small></div>`;
+   const h=document.getElementById('hint');h.disabled=true;
+  }
+  function pick(b){
+   if(answered)return;answered=true;
+   const ok=b.textContent===q[1];
+   const gain=ok?Math.max(0,L.pts-(hinted?L.cost:0)):0;got+=gain;
+   app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.classList.add('ok')});
+   if(!ok)b.classList.add('no');
+   const pc=document.getElementById('pts');if(pc)pc.textContent='⭐ '+got;
+   if(st.timed){setTimeout(()=>{i++;show()},ok?350:900);return}
+   document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'✅ Correct! +'+gain+' point'+(gain===1?'':'s')+(hinted?' (hint used)':''):'❌ The answer is <b>'+esc(q[1])+'</b>.'}<br><small>${esc(q[4])}</small></div>`;
+   document.getElementById('ctl').innerHTML=`<button class="btn right" id="nx">${i+1<qs.length?'Next →':'Finish'}</button>`;
+   document.getElementById('nx').onclick=()=>{i++;show()};
+  }
+  paint();
+ }
+ function runTimer(){
+  clr();
+  timer=setInterval(()=>{
+   const left=st.timed-(Date.now()-t0)/1000;
+   const tm=document.getElementById('tm');
+   if(left<=0){over=true;clr();return finish(st,got,`<p class="small">Time’s up! You answered ${i} question${i===1?'':'s'}.</p>`)}
+   if(tm){tm.firstElementChild.style.width=(left/st.timed*100)+'%';tm.classList.toggle('low',left<10)}
+  },100);
+ }
+ show();
+};
+
+/* matching halves */
+RUN.match=function(st){
+ const L=LV[st.level];
+ const pairs=shuffle(MATCH).slice(0,6).map((p,k)=>({l:p[0],r:p[1],k}));
+ const rights=shuffle(pairs);
+ let sel=null,got=0,hinted={},mist={},matched={},hintsUsed=0;
+ function paint(msg){
+  shell(st,`${pbar(Object.keys(matched).length,pairs.length)}
+  <p class="small">Tap a left half, then the right half that completes it.</p>
+  <div class="match"><div style="display:grid;gap:10px">${pairs.map(p=>`<button data-l="${p.k}" class="${matched[p.k]?'hit':''} ${sel===p.k?'sel':''}">${esc(p.l)}</button>`).join('')}</div>
+  <div style="display:grid;gap:10px">${rights.map(p=>`<button data-r="${p.k}" class="${matched[p.k]?'hit':''}">${esc(p.r)}</button>`).join('')}</div></div>
+  <div id="fb"></div><div class="row"><button class="btn hint" id="hint">💡 Hint card (−${L.cost})</button></div>`,ptsChip(got));
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{sel=+b.dataset.l;paint()});
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>pickR(+b.dataset.r,b));
+  document.getElementById('hint').onclick=()=>{
+   const target=sel!==null&&!matched[sel]?sel:(pairs.find(p=>!matched[p.k])||{}).k;
+   if(target===undefined)return;
+   hinted[target]=true;sel=target;paint();
+   const rb=app.querySelector(`[data-r="${target}"]`);if(rb)rb.classList.add('glow');
+   document.getElementById('fb').innerHTML=`<div class="hintbox">💡 The glowing half matches “${esc(pairs.find(p=>p.k===target).l)}”. −${L.cost} point${L.cost>1?'s':''} for this pair.</div>`;
+  };
+  if(msg)document.getElementById('fb').innerHTML=msg;
+ }
+ function pickR(k,b){
+  if(sel===null){document.getElementById('fb').innerHTML='<div class="hintbox">Tap a left half first.</div>';return}
+  if(k===sel){
+   const gain=mist[k]?0:Math.max(0,L.pts-(hinted[k]?L.cost:0));got+=gain;matched[k]=true;sel=null;
+   if(Object.keys(matched).length===pairs.length){return finish(st,got)}
+   paint(`<div class="fb ok">✅ Match! +${gain}</div>`);
+  }else{
+   mist[sel]=true;b.classList.add('bad');
+   document.getElementById('fb').innerHTML='<div class="fb no">❌ Not that one. This pair will not give points, but keep going!</div>';
+   setTimeout(()=>b.classList.remove('bad'),700);
+  }
+ }
+ paint();
+};
+
+/* cloze (word bank or multiple choice) */
+RUN.cloze=function(st){
+ const L=LV[st.level],D=st.data;
+ const hinted={};let checked=false;
+ const bank=D.bank?shuffle(D.bank):null;
+ function html(){
+  return D.text.replace(/\{(\d)\}/g,(m,n)=>{
+   const g=D.gaps[n-1];const opts=g.cur||(bank||g.o);
+   return `<span class="gn">(${n})</span> <select data-g="${n-1}" aria-label="gap ${n}"><option value="">—</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select> <button class="hb" data-h="${n-1}" title="Hint">💡−${L.cost}</button><span id="gf${n-1}"></span>`;
+  });
+ }
+ shell(st,`${bank?`<p class="small">Word bank (use each word once; two are extra):</p><div class="tiles">${bank.map(w=>`<span class="tile" style="cursor:default">${esc(w)}</span>`).join('')}</div>`:'<p class="small">Choose the correct form for each gap.</p>'}
+ <div class="cloze">${html()}</div><div id="hbox"></div>
+ <div class="row"><button class="btn big right" id="chk">Check</button></div>`,ptsChip('?'));
+ app.querySelectorAll('.hb').forEach(b=>b.onclick=()=>{
+  if(checked)return;const k=+b.dataset.h;if(hinted[k])return;hinted[k]=true;
+  const g=D.gaps[k];
+  let extra='';
+  if(!bank){
+   const sel=app.querySelector(`select[data-g="${k}"]`);
+   const wrong=g.o.filter(o=>o!==g.a);const rm=wrong[Math.floor(Math.random()*wrong.length)];
+   [...sel.options].forEach(o=>{if(o.value===rm)o.remove()});extra=' One wrong answer was removed.';
+  }
+  b.disabled=true;b.style.opacity=.5;
+  document.getElementById('hbox').innerHTML=`<div class="hintbox">💡 Gap ${k+1}: ${esc(g.h)}<small>${extra} −${L.cost} point${L.cost>1?'s':''}.</small></div>`;
+ });
+ document.getElementById('chk').onclick=()=>{
+  if(checked)return;
+  const sels=[...app.querySelectorAll('select')];
+  if(sels.some(s=>!s.value)){document.getElementById('hbox').innerHTML='<div class="hintbox">Please choose an answer for every gap before checking.</div>';return}
+  checked=true;let got=0;
+  sels.forEach(s=>{
+   const k=+s.dataset.g,g=D.gaps[k];const ok=s.value===g.a;
+   s.disabled=true;s.classList.add(ok?'ok':'no');
+   if(ok)got+=Math.max(0,L.pts-(hinted[k]?L.cost:0));
+   document.getElementById('gf'+k).innerHTML=ok?' ✅':` ❌ <span class="corr">${esc(g.a)}</span>`;
+  });
+  document.getElementById('pts').textContent='⭐ '+got;
+  document.getElementById('chk').outerHTML=`<button class="btn big right" id="fin">See score</button>`;
+  document.getElementById('fin').onclick=()=>finish(st,got);
+ };
+};
+
+/* word order */
+RUN.order=function(st){
+ const L=LV[st.level];
+ const items=shuffle(ORDER);
+ let i=0,got=0;
+ function show(){
+  if(i>=items.length)return finish(st,got);
+  const it=items[i],words=it.s.split(' ');
+  let tiles=shuffle(words.map((w,k)=>({w,k,used:false}))),ans=[],hinted=false,done=false;
+  function paint(fb){
+   shell(st,`${pbar(i,items.length)}<p class="small">Sentence ${i+1} of ${items.length}. Tap the words in the correct order.</p>
+   <div class="tiles answer" id="ans">${ans.map((t,j)=>`<button class="tile" data-a="${j}">${esc(t.w)}</button>`).join('')}</div>
+   <div class="tiles" id="bank">${tiles.map((t,j)=>`<button class="tile ${t.used?'used':''}" data-b="${j}">${esc(t.w)}</button>`).join('')}</div>
+   <div id="hb">${hinted?`<div class="hintbox">💡 The sentence starts with: <b>${esc(words.slice(0,3).join(' '))}</b> … <small>${esc(it.h)} −${L.cost}</small></div>`:''}</div><div id="fb">${fb||''}</div>
+   <div class="row">${done?`<button class="btn right" id="nx">${i+1<items.length?'Next →':'Finish'}</button>`:`<button class="btn hint" id="hint" ${hinted?'disabled':''}>💡 Hint card (−${L.cost})</button><button class="btn ghost" id="clr" style="background:#e3dfd2;color:#444">Clear</button><button class="btn right" id="chk" ${ans.length===words.length?'':'disabled'}>Check</button>`}</div>`,ptsChip(got));
+   if(done){document.getElementById('nx').onclick=()=>{i++;show()};return}
+   app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const t=tiles[+b.dataset.b];if(t.used)return;t.used=true;ans.push(t);paint()});
+   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const t=ans.splice(+b.dataset.a,1)[0];t.used=false;paint()});
+   document.getElementById('clr').onclick=()=>{ans.forEach(t=>t.used=false);ans=[];paint()};
+   document.getElementById('hint').onclick=()=>{hinted=true;paint()};
+   document.getElementById('chk').onclick=()=>{
+    const ok=ans.map(t=>t.w).join(' ')===it.s;
+    const gain=ok?Math.max(0,L.pts-(hinted?L.cost:0)):0;got+=gain;done=true;
+    paint(`<div class="fb ${ok?'ok':'no'}">${ok?'✅ Perfect! +'+gain:'❌ Correct sentence: <b>'+esc(it.s)+'</b>'}</div>`);
+   };
+  }
+  paint();
+ }
+ show();
+};
+
+/* spot the mistake */
+RUN.spot=function(st){
+ const L=LV[st.level];
+ const items=shuffle(SPOT);let i=0,got=0;
+ function show(){
+  if(i>=items.length)return finish(st,got);
+  const it=items[i],words=it[0].split(' ');let hinted=false,done=false;
+  function paint(sel){
+   shell(st,`${pbar(i,items.length)}<p class="small">Sentence ${i+1} of ${items.length}. Tap the word that is wrong.</p>
+   <div class="sent">${words.map((w,k)=>`<span class="tok ${done&&k===it[1]?'no':''} ${sel===k&&k!==it[1]?'no':''}" data-k="${k}">${esc(w)}</span>`).join(' ')}</div>
+   <div id="hb">${hinted?`<div class="hintbox">💡 ${esc(it[3])} <small>−${L.cost} points</small></div>`:''}</div><div id="fb"></div>
+   <div class="row">${done?`<button class="btn right" id="nx">${i+1<items.length?'Next →':'Finish'}</button>`:`<button class="btn hint" id="hint" ${hinted?'disabled':''}>💡 Hint card (−${L.cost})</button>`}</div>`,ptsChip(got));
+   if(done){
+    const ok=sel===it[1];
+    document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'✅ Yes! ':'❌ The mistake was “'+esc(words[it[1]])+'”. '}<b>${esc(it[2])}</b><br><small>${esc(it[4])}</small></div>`;
+    app.querySelectorAll('.tok').forEach(t=>{if(+t.dataset.k===it[1]){t.classList.remove('no');t.classList.add('ok')}});
+    document.getElementById('nx').onclick=()=>{i++;show()};return;
+   }
+   app.querySelectorAll('.tok').forEach(t=>t.onclick=()=>{
+    const k=+t.dataset.k;done=true;
+    if(k===it[1])got+=Math.max(0,L.pts-(hinted?L.cost:0));
+    paint(k);
+   });
+   document.getElementById('hint').onclick=()=>{hinted=true;paint()};
+  }
+  paint();
+ }
+ show();
+};
+
+home();
+</script>
+</body>
+</html>
